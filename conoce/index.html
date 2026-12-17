@@ -73,6 +73,15 @@
     '.cx h2{font-size:clamp(1.7rem,4vw,2.7rem);max-width:22ch;margin-bottom:1.2rem}',
     '.cx p{max-width:44rem;margin:.8rem 0;color:rgba(233,229,220,.86);font-size:1.05rem}',
     '.cx strong{color:#fff}',
+    '.cx-h3{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(1.2rem,2.6vw,1.6rem);margin:3rem 0 .6rem;color:#fff;line-height:1.15}',
+    '.cx-vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem;margin-top:1.4rem}',
+    '.cx-vs>div{border:1px solid rgba(233,229,220,.16);padding:1.3rem 1.4rem;background:rgba(233,229,220,.03)}',
+    '.cx-vs b{display:block;font-size:.75rem;letter-spacing:.18em;color:rgba(233,229,220,.6);margin-bottom:.6rem}',
+    '.cx-vs ol{margin:0;padding-left:1.2rem;color:rgba(233,229,220,.72)}',
+    '.cx-vs li{margin:.35rem 0;font-size:.95rem}',
+    '.cx-vs .cx-vs-us{border-color:#D94732;background:rgba(217,71,50,.07)}',
+    '.cx-vs .cx-vs-us b{color:#D94732}.cx-vs .cx-vs-us ol{color:#fff}.cx-vs .cx-vs-us p{margin:.9rem 0 0;font-size:.98rem}',
+    '.cx-quote{font-family:"Archivo Black",sans-serif;font-size:clamp(1.15rem,2.4vw,1.5rem)!important;line-height:1.3;color:#fff!important;border-left:3px solid #D94732;padding-left:1.1rem;margin-top:2.4rem!important;max-width:46rem!important}',
     '.cx-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-top:1.8rem}',
     '.cx-card{border:1px solid rgba(233,229,220,.16);padding:1.3rem 1.3rem 1.1rem;background:rgba(233,229,220,.03)}',
     '.cx-card h3{margin:0 0 .45rem;font-size:1rem;letter-spacing:.06em;font-weight:700;color:#fff}',
@@ -159,7 +168,52 @@
     '</section>' +
 
     // 02 torrents
-    '<section class="cx-sec"><p class="cx-n">02 &middot; LA IDEA DETR&Aacute;S DE ARCORA</p>' +
+    // 02 para quien es + lo que hay detras de cada play (2026-12-16)
+    '<section class="cx-sec cx-who"><p class="cx-n">02 &middot; PARA QUI&Eacute;N ES ARCORA</p>' +
+    '<h2>No es para ver por ver. Es para disfrutar el cine.</h2>' +
+    '<p>Las plataformas comerciales est&aacute;n hechas para que todo arranque al instante, aunque para lograrlo tengan que recortar imagen y sonido. ' +
+    'ARCORA no compite en eso. Est&aacute; hecho para <strong>quien nota la diferencia</strong>: para quien apaga la luz, sube el volumen y quiere ver la pel&iacute;cula ' +
+    'como la imaginaron quienes la hicieron.</p>' +
+    '<div class="cx-cols">' +
+    '<div class="cx-card"><span class="cx-tag">NUESTRA RECOMENDACI&Oacute;N</span><h3>Idioma original + subt&iacute;tulos</h3>' +
+    '<p>Las voces reales de los actores y la mezcla de sonido tal como se hizo para el cine. As&iacute; es como recomendamos ver cada pel&iacute;cula y cada serie.</p></div>' +
+    '<div class="cx-card"><span class="cx-tag">SIEMPRE</span><h3>La mejor calidad disponible</h3>' +
+    '<p>Cada t&iacute;tulo muestra todas sus versiones con su resoluci&oacute;n, HDR y tipo de audio, para que elijas la que mejor aprovecha tu pantalla y tu equipo.</p></div>' +
+    '<div class="cx-card"><span class="cx-tag">A TU GUSTO</span><h3>Tambi&eacute;n en latino</h3>' +
+    '<p>Cuando quieres ver algo m&aacute;s relajado, tienes la opci&oacute;n de audio latino en los t&iacute;tulos que lo tienen.</p></div>' +
+    '</div>' +
+
+    '<h3 class="cx-h3">Lo que hay detr&aacute;s de cada &laquo;play&raquo;</h3>' +
+    '<p>Ver un torrent en tu TV, sin descargarlo antes, no es algo que se haga solo. Si lo hicieras por tu cuenta en una computadora, ser&iacute;an varios programas y muchos pasos:</p>' +
+    '<div class="cx-vs">' +
+    '<div><b>POR TU CUENTA</b><ol>' +
+    '<li>Buscar la pel&iacute;cula y adivinar cu&aacute;l versi&oacute;n es buena.</li>' +
+    '<li>Descargar el archivo completo, a veces durante horas.</li>' +
+    '<li>Buscar subt&iacute;tulos en otra p&aacute;gina que coincidan con esa versi&oacute;n.</li>' +
+    '<li>Sincronizarlos a mano cuando salen antes o despu&eacute;s.</li>' +
+    '<li>Pasar todo a la TV o conectar la computadora.</li>' +
+    '<li>Pelearte con el audio para que salga por la barra de sonido.</li>' +
+    '</ol></div>' +
+    '<div class="cx-vs-us"><b>CON ARCORA</b><ol>' +
+    '<li>Eliges la pel&iacute;cula en tu TV.</li>' +
+    '<li>ARCORA busca las versiones, te muestra su calidad e idioma, consigue los subt&iacute;tulos y empieza a reproducir mientras sigue trayendo el resto.</li>' +
+    '<li>Si algo no cuadra, lo ajustas desde el control: otra fuente, otro subt&iacute;tulo, la sincron&iacute;a.</li>' +
+    '</ol><p>Todo en un solo lugar. <strong>Esa es la innovaci&oacute;n de ARCORA Cinema.</strong></p></div>' +
+    '</div>' +
+
+    '<h3 class="cx-h3">Por eso, a veces hay que esperar un poco</h3>' +
+    '<ul class="cx-list">' +
+    '<li><strong>El inicio puede tardar.</strong> ARCORA busca fuentes, pide las primeras piezas y prepara la transmisi&oacute;n hacia tu TV. ' +
+    'Es el precio de recibir el archivo original y no una copia recortada.</li>' +
+    '<li><strong>Adelantar o regresar no es instant&aacute;neo.</strong> Con un archivo en tu disco todo ya est&aacute; ah&iacute;. Aqu&iacute;, la parte a la que saltas quiz&aacute; todav&iacute;a no llega: ' +
+    'ARCORA la pide primero a las fuentes y en unos segundos contin&uacute;a. Volver a algo que ya viste suele ser m&aacute;s r&aacute;pido.</li>' +
+    '<li><strong>Los subt&iacute;tulos a veces no coinciden.</strong> Cada versi&oacute;n de una pel&iacute;cula tiene sus propios tiempos. Si no cuadran, eliges otro de la lista ' +
+    'o los adelantas y atrasas con un bot&oacute;n, sin salir de la pel&iacute;cula.</li>' +
+    '</ul>' +
+    '<p class="cx-quote">Nuestro objetivo es simple: que cada pel&iacute;cula y cada serie se vean y se escuchen en tu casa con la mejor calidad que existe.</p>' +
+    '</section>' +
+
+    '<section class="cx-sec"><p class="cx-n">03 &middot; LA IDEA DETR&Aacute;S DE ARCORA</p>' +
     '<h2>&iquest;Qu&eacute; es un torrent? Un rompecabezas compartido.</h2>' +
     '<p>Imagina que en lugar de un solo almac&eacute;n con la pel&iacute;cula, la pel&iacute;cula se divide en <strong>miles de piezas peque&ntilde;as</strong>, ' +
     'y muchas personas en el mundo tienen piezas de ella y las comparten.</p>' +
@@ -174,7 +228,7 @@
     '</section>' +
 
     // 03 como llega a la TV
-    '<section class="cx-sec"><p class="cx-n">03 &middot; DE LA RED A TU SALA</p>' +
+    '<section class="cx-sec"><p class="cx-n">04 &middot; DE LA RED A TU SALA</p>' +
     '<h2>&iquest;Y c&oacute;mo termina eso en mi televisi&oacute;n?</h2>' +
     '<p>Dentro de ARCORA hay un peque&ntilde;o motor que hace todo el trabajo por ti. No tienes que buscar archivos ni descargar nada antes de empezar.</p>' +
     '<ol class="cx-steps">' +
@@ -187,7 +241,7 @@
     '</section>' +
 
     // 04 comparativa
-    '<section class="cx-sec"><p class="cx-n">04 &middot; LA DIFERENCIA</p>' +
+    '<section class="cx-sec"><p class="cx-n">05 &middot; LA DIFERENCIA</p>' +
     '<h2>Frente a frente.</h2>' +
     '<p>No se trata de cu&aacute;l tiene el logo m&aacute;s conocido, sino de qu&eacute; llega realmente a tu pantalla.</p>' +
     '<table class="cx-tbl"><thead><tr><th></th><th>PLATAFORMA COMERCIAL T&Iacute;PICA</th><th class="cx-us">ARCORA</th></tr></thead><tbody>' +
@@ -206,7 +260,7 @@
     '</section>' +
 
     // 05 formatos
-    '<section class="cx-sec"><p class="cx-n">05 &middot; LAS SIGLAS, EN CRISTIANO</p>' +
+    '<section class="cx-sec"><p class="cx-n">06 &middot; LAS SIGLAS, EN CRISTIANO</p>' +
     '<h2>&iquest;Qu&eacute; significa todo eso de 4K, HDR y Dolby?</h2>' +
     '<p>En cada t&iacute;tulo, ARCORA te muestra estas etiquetas solo cuando esa versi&oacute;n realmente las tiene.</p>' +
     '<div class="cx-fmt">' +
@@ -220,7 +274,7 @@
     '</section>' +
 
     // 06 guia
-    '<section class="cx-sec"><p class="cx-n">06 &middot; GU&Iacute;A R&Aacute;PIDA</p>' +
+    '<section class="cx-sec"><p class="cx-n">07 &middot; GU&Iacute;A R&Aacute;PIDA</p>' +
     '<h2>&iquest;Est&aacute;s aprovechando tu equipo?</h2>' +
     '<p>Marca lo que tienes en casa y te decimos qu&eacute; buscar al elegir una pel&iacute;cula.</p>' +
     '<div class="cx-quiz">' +
@@ -234,11 +288,10 @@
     '</section>' +
 
     // 07 lo que debes saber
-    '<section class="cx-sec"><p class="cx-n">07 &middot; CON TRANSPARENCIA</p>' +
+    '<section class="cx-sec"><p class="cx-n">08 &middot; CON TRANSPARENCIA</p>' +
     '<h2>Lo que debes saber.</h2>' +
     '<ul class="cx-list">' +
     '<li><strong>Depende de cu&aacute;ntos comparten.</strong> Un t&iacute;tulo popular arranca en segundos; uno raro o muy nuevo puede tardar m&aacute;s o no estar disponible todav&iacute;a.</li>' +
-    '<li><strong>Las primeras veces tarda un poco m&aacute;s.</strong> Mientras el motor encuentra fuentes, ver&aacute;s el porcentaje de carga. Luego todo fluye.</li>' +
     '<li><strong>La mejor calidad pide buen internet.</strong> Para 4K original se recomiendan 50 megas o m&aacute;s; si tu conexi&oacute;n es menor, elige la versi&oacute;n 1080p.</li>' +
     '<li><strong>No todo t&iacute;tulo existe en todos los formatos.</strong> Por eso cada versi&oacute;n muestra sus etiquetas reales.</li>' +
     '<li><strong>ARCORA no guarda pel&iacute;culas.</strong> Es el puente entre tu pantalla y lo que se comparte en la red: t&uacute; decides qu&eacute; ver.</li>' +
