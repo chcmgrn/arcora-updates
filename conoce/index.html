@@ -62,6 +62,10 @@
     '.cx-kick{font-size:.78rem;letter-spacing:.22em;color:#D94732;margin:0 0 1rem;font-weight:700}',
     '.cx h1{font-size:clamp(2.3rem,6vw,4.4rem);max-width:15ch}',
     '.cx-demo-vid{margin:2.4rem 0 0;max-width:56rem}',
+    '.cx-apk{margin:2rem 0 0;display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}',
+    '.cx-apk .cx-apk-btn{margin:0;display:inline-flex;align-items:center;gap:.7rem;text-decoration:none}',
+    '.cx-apk svg{width:1.5rem;height:1.5rem}',
+    '.cx-apk p{margin:0!important;max-width:24rem!important;font-size:.85rem!important;line-height:1.45!important;color:rgba(233,229,220,.65)!important}',
     '.cx-screen{position:relative;padding:.55rem;background:linear-gradient(160deg,#2b2825,#151413);border:1px solid rgba(233,229,220,.16);box-shadow:0 30px 80px rgba(0,0,0,.55)}',
     '.cx-screen video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:cover}',
     '.cx-demo-vid figcaption{margin-top:.8rem;font-size:.72rem;letter-spacing:.2em;color:rgba(233,229,220,.6);font-weight:700}',
@@ -152,6 +156,11 @@
     '<h1>Tu pantalla puede mucho m&aacute;s.</h1>' +
     '<p class="cx-lead">ARCORA no es otra plataforma de streaming. Es otra forma de ver: la pel&iacute;cula <strong>tal como fue publicada</strong>, ' +
     'con toda su imagen y todo su sonido, directo a tu televisi&oacute;n. Aqu&iacute; te explicamos c&oacute;mo es posible en cinco minutos.</p>' +
+    // pagina publica: descarga de la app de Android (siempre la ultima version publicada)
+    (SOLO ? '<div class="cx-apk"><a class="cx-go cx-apk-btn" href="https://github.com/chcmgrn/arcora-updates/releases/latest/download/ARCORA.apk" rel="noopener">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.7-.4l-1.87 3.23a11.4 11.4 0 0 0-9.74 0L5.26 5.9a.4.4 0 1 0-.7.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>' +
+      'PRU&Eacute;BALA AHORA EN ANDROID</a>' +
+      '<p>Descarga directa de la app para celular, tableta y Android TV. Al abrir el archivo, Android te pedir&aacute; permitir la instalaci&oacute;n.</p></div>' : '') +
     // muestra de la interfaz: capturas reales de ARCORA (PC, ficha con fuentes, plataformas, celular)
     '<figure class="cx-demo-vid"><div class="cx-screen"><video id="cxVid" muted loop playsinline preload="metadata" poster="' + BASE + 'arcora-muestra.jpg" ' +
     'aria-label="Recorrido por la interfaz de ARCORA"></video></div>' +
