@@ -119,6 +119,10 @@
     '.cx-tbl tr{border:1px solid rgba(233,229,220,.14);margin-bottom:.9rem}.cx-tbl th,.cx-tbl td{border:0;padding:.7rem 1rem}',
     '.cx-tbl td:before{display:block;font-size:.68rem;letter-spacing:.16em;font-weight:700;margin-bottom:.25rem;color:rgba(233,229,220,.5)}',
     '.cx-tbl td:nth-of-type(1):before{content:"PLATAFORMA COMERCIAL"}.cx-tbl td.cx-us:before{content:"ARCORA";color:#D94732}}',
+    '.cx-exu{margin-top:2.6rem;border:1px solid rgba(233,229,220,.18);border-left:3px solid #315D82;background:rgba(49,93,130,.10);padding:1.5rem 1.6rem}',
+    '.cx-exu h3{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(1.15rem,2.4vw,1.5rem);margin:.2rem 0 .7rem;color:#fff;line-height:1.2}',
+    '.cx-exu .cx-tag{display:inline-block;font-size:.7rem;letter-spacing:.16em;font-weight:700;color:#fff;background:#315D82;padding:.2rem .5rem;margin-bottom:.8rem}',
+    '.cx-exu .cx-list li{border-bottom-color:rgba(233,229,220,.08)}',
     '.cx-note{font-size:.82rem!important;color:rgba(233,229,220,.55)!important;margin-top:1rem!important}',
     // formatos
     '.cx-fmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1px;background:rgba(233,229,220,.14);border:1px solid rgba(233,229,220,.14);margin-top:1.8rem}',
@@ -189,7 +193,8 @@
     '<div class="cx-card"><span class="cx-tag">SIEMPRE</span><h3>La mejor calidad disponible</h3>' +
     '<p>Cada t&iacute;tulo muestra todas sus versiones con su resoluci&oacute;n, HDR y tipo de audio, para que elijas la que mejor aprovecha tu pantalla y tu equipo.</p></div>' +
     '<div class="cx-card"><span class="cx-tag">A TU GUSTO</span><h3>Tambi&eacute;n en latino</h3>' +
-    '<p>Cuando quieres ver algo m&aacute;s relajado, tienes la opci&oacute;n de audio latino en los t&iacute;tulos que lo tienen.</p></div>' +
+    '<p>Cuando quieres ver algo m&aacute;s relajado, tienes la opci&oacute;n de audio latino en los t&iacute;tulos que lo tienen. ' +
+    'Cada ficha trae los dos botones a la mano: <strong>REPRODUCIR LATINO</strong> y <strong>REPRODUCIR SUBTITULADA</strong>.</p></div>' +
     '</div>' +
 
     '<h3 class="cx-h3">Lo que hay detr&aacute;s de cada &laquo;play&raquo;</h3>' +
@@ -219,6 +224,24 @@
     '<li><strong>Los subt&iacute;tulos a veces no coinciden.</strong> Cada versi&oacute;n de una pel&iacute;cula tiene sus propios tiempos. Si no cuadran, eliges otro de la lista ' +
     'o los adelantas y atrasas con un bot&oacute;n, sin salir de la pel&iacute;cula.</li>' +
     '</ul>' +
+    // 2026-12-19: Exu TV, la opcion para cuando no se busca la maxima calidad
+    '<div class="cx-exu">' +
+    '<span class="cx-tag">NUEVO &middot; OPCI&Oacute;N RECOMENDADA</span>' +
+    '<h3>Y para cuando solo quieres poner algo y relajarte: Exu TV</h3>' +
+    '<p>No siempre buscas la mejor imagen. A veces quieres un partido, las caricaturas para los ni&ntilde;os o algo de fondo mientras cocinas, ' +
+    'y que empiece ya. Para esos momentos, ARCORA ahora trae integrado <strong>Exu TV</strong>.</p>' +
+    '<p>Exu TV es un proyecto independiente y de c&oacute;digo abierto, hecho por la comunidad TizenXuper TV y pensado para televisores. Re&uacute;ne en una sola app:</p>' +
+    '<ul class="cx-list">' +
+    '<li><strong>Canales en vivo</strong>: deportes, infantiles, noticias y canales tem&aacute;ticos 24/7.</li>' +
+    '<li><strong>Pel&iacute;culas, series y anime</strong> listos para ver al instante.</li>' +
+    '<li><strong>Perfiles, favoritos e historial</strong>, para que cada quien tenga lo suyo.</li>' +
+    '</ul>' +
+    '<p>Lo encuentras en la pesta&ntilde;a <strong>EXU TV</strong> de la app para TV Samsung y de la app Android. Se abre en pantalla completa y con Atr&aacute;s regresas a ARCORA. ' +
+    'Sus autores lo siguen mejorando y cada novedad suya llega sola, sin esperar una actualizaci&oacute;n de ARCORA.</p>' +
+    '<p class="cx-note">La calidad de Exu TV depende de cada canal y no es la de ARCORA: es la opci&oacute;n c&oacute;moda e inmediata. ' +
+    'Para disfrutar el cine como se hizo, el lugar sigue siendo ARCORA. Exu TV se incluye con su licencia MIT y el cr&eacute;dito a sus autores.</p>' +
+    '</div>' +
+
     '<p class="cx-quote">Nuestro objetivo es simple: que cada pel&iacute;cula y cada serie se vean y se escuchen en tu casa con la mejor calidad que existe.</p>' +
     '</section>' +
 
@@ -263,13 +286,12 @@
     '<tr><th>Idiomas y subt&iacute;tulos</th><td>Los que la plataforma decidi&oacute; incluir en tu pa&iacute;s.</td>' +
     '<td class="cx-us">Varias versiones de un mismo t&iacute;tulo (latino, castellano, original) y subt&iacute;tulos que puedes cambiar y sincronizar al momento.</td></tr>' +
     '<tr><th>Anuncios</th><td>Cada vez m&aacute;s planes incluyen comerciales.</td><td class="cx-us">Ninguno.</td></tr>' +
-    '<tr><th>Costo</th><td>Una mensualidad por cada plataforma.</td><td class="cx-us">Sin costo.</td></tr>' +
     '</tbody></table>' +
     '<p class="cx-note">Las cifras de calidad son aproximadas y cambian seg&uacute;n el t&iacute;tulo y la versi&oacute;n.</p>' +
     '</section>' +
 
     // 05 formatos
-    '<section class="cx-sec"><p class="cx-n">06 &middot; LAS SIGLAS, EN CRISTIANO</p>' +
+    '<section class="cx-sec"><p class="cx-n">06 &middot; LAS SIGLAS, EN PALABRAS SIMPLES</p>' +
     '<h2>&iquest;Qu&eacute; significa todo eso de 4K, HDR y Dolby?</h2>' +
     '<p>En cada t&iacute;tulo, ARCORA te muestra estas etiquetas solo cuando esa versi&oacute;n realmente las tiene.</p>' +
     '<div class="cx-fmt">' +
