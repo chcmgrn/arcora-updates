@@ -1,6 +1,7 @@
 // Administracion de usuarios desde cualquier navegador: lee y guarda access.json en el repositorio privado de GitHub.
 // La pagina es publica y no trae datos: sin la clave de acceso no muestra ni cambia nada.
-import { readState, listDevices, setDevice, removeDevice, normCode, ALPH, CODE_ERROR } from './access-core.js';
+import { readState, listDevices, setDevice, removeDevice, addTorrent, removeTorrent, normCode, ALPH, CODE_ERROR } from './access-core.js';
+import { mount } from './propias-ui.js';
 
 const API = 'https://api.github.com/repos/chcmgrn/arcora-admin/contents/access.json';
 const KEY = 'arcora_admin_token';
@@ -67,6 +68,7 @@ const plain = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const LABEL = { blocked: 'BLOQUEADA', owner: 'ADMIN · SIN VENCIMIENTO', expired: 'VENCIDA', trial: 'PRUEBA', active: 'ACTIVA' };
 function render() {
   if (!data) return;
+  pro.render(data.torrents);
   const q = plain($('find').value.trim());
   const all = listDevices(data);
   const items = all.filter((d) => !q || plain(d.name + ' ' + d.code).includes(q));
@@ -93,6 +95,13 @@ function render() {
   if (!items.length) $('list').append(el('p', 'info', all.length ? 'Nada coincide con la búsqueda.' : 'Todavía no hay aparatos en la lista.'));
   lock();
 }
+const pro = mount($('pro'), {
+  save: async (o) => ((await change((st) => addTorrent(st, o))) ? '' : 'No se guardó. ' + $('msg').textContent),
+  remove: (id, h) => change((st) => removeTorrent(st, id, h)),
+});
+const go = (p) => { $('pro').hidden = !p; $('users').hidden = p; $('goPro').setAttribute('aria-pressed', p); $('goUsers').setAttribute('aria-pressed', !p); };
+$('goPro').addEventListener('click', () => go(true));
+$('goUsers').addEventListener('click', () => go(false));
 async function start() {
   say('');
   $('login').hidden = !!token; $('app').hidden = $('out').hidden = !token;

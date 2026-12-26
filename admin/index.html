@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
-<title>ARCORA · Usuarios</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com https://v3-cinemeta.strem.io; base-uri 'none'; form-action 'none'">
+<title>ARCORA · Administración</title>
 <link rel="stylesheet" href="panel.css">
 </head>
 <body>
-<header><h1>ARCORA <span>Usuarios</span></h1><button id="out" type="button" hidden>Cerrar sesión</button></header>
+<header><h1>ARCORA <span>Admin</span></h1><button id="out" type="button" hidden>Cerrar sesión</button></header>
 <main>
   <section id="login" hidden>
     <p>Pega tu clave de acceso de GitHub. Se guarda solo en este dispositivo.</p>
@@ -19,6 +19,9 @@
   </section>
   <section id="app" hidden>
     <p id="warn" class="warn" hidden></p>
+    <nav><button id="goUsers" type="button" aria-pressed="true">Usuarios</button><button id="goPro" type="button" aria-pressed="false">Mis torrents</button></nav>
+    <div id="pro" class="pro" hidden></div>
+    <div id="users">
     <div class="add">
       <input id="code" placeholder="Código, ej. TV-7K3QX" autocapitalize="characters" autocomplete="off" aria-label="Código">
       <input id="name" placeholder="Nombre de la persona" maxlength="60" autocomplete="off" aria-label="Nombre">
@@ -26,6 +29,7 @@
     </div>
     <input id="find" type="search" placeholder="Buscar por nombre o código" aria-label="Buscar">
     <div id="list"></div>
+    </div>
   </section>
   <p id="msg" role="status"></p>
 </main>

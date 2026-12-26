@@ -18,7 +18,7 @@ export const normCode = (c) => { const s = String(c || '').toUpperCase().replace
 const kindOf = (c) => (/^\s*(AND|PC)\s*-?\s*[0-9A-Z]{5}\s*$/i.exec(String(c || '')) || [])[1];
 
 export function readState(raw) {
-  const st = { pin: (raw && raw.pin) || null, devices: (raw && raw.devices) || {} };
+  const st = { pin: (raw && raw.pin) || null, devices: (raw && raw.devices) || {}, torrents: (raw && raw.torrents) || {} };
   // TVs autorizadas antes de los vencimientos: su prueba de 2 meses cuenta desde que se registraron
   for (const d of Object.values(st.devices)) if (!d.owner && d.state !== 'blocked' && !d.until) { d.since = d.since || d.t || Date.now(); d.until = addMonths(d.since, TRIAL_MONTHS); d.plan = 'trial'; }
   return st;
@@ -73,6 +73,26 @@ export function setDevice(st, b, now = Date.now()) {
   return '';
 }
 export function removeDevice(st, code) { delete st.devices[normCode(code)]; return ''; }
+// Torrents propios del administrador (ver public/propias-core.js). o = { id, h, n, a, tr, gb, k, title }
+export function addTorrent(st, o, now = Date.now()) {
+  const id = String((o && o.id) || ''), h = String((o && o.h) || '').toLowerCase();
+  if (!/^tt\d{5,12}(:\d{1,3}:\d{1,4})?$/.test(id) || !/^[0-9a-f]{40}$/.test(h)) return 'Faltan el titulo o el torrent.';
+  const x = { h, n: String(o.n || '').slice(0, 200), a: ['lat', 'dual', 'sub'].includes(o.a) ? o.a : 'lat', title: String(o.title || '').slice(0, 120), t: now };
+  const tr = (Array.isArray(o.tr) ? o.tr : []).filter((u) => /^(udp|https?|wss):\/\/[a-z0-9.-]+(:\d+)?(\/announce)?\/?$/i.test(u)).slice(0, 12);
+  if (tr.length) x.tr = tr;
+  if (o.gb > 0) x.gb = Number(o.gb);
+  if (o.k && typeof o.k === 'object') {
+    x.k = {};
+    for (const [e, i] of Object.entries(o.k).slice(0, 2000)) if (/^\d{1,3}:\d{1,4}$/.test(e) && Number.isInteger(i) && i >= 0) x.k[e] = i;
+  }
+  st.torrents[id] = [x].concat((st.torrents[id] || []).filter((y) => y.h !== h));
+  return '';
+}
+export function removeTorrent(st, id, h) {
+  const left = (st.torrents[id] || []).filter((y) => y.h !== String(h).toLowerCase());
+  if (left.length) st.torrents[id] = left; else delete st.torrents[id];
+  return '';
+}
 // la lista publica que firman la PC o GitHub: sin nombres ni codigos, solo un resumen de cada codigo y su estado
 export function buildPolicy(st, devKey, now = Date.now()) {
   const devices = {};
@@ -82,5 +102,10 @@ export function buildPolicy(st, devKey, now = Date.now()) {
     devices[devKey(id)] = Object.assign({ s: d.state === 'blocked' || exp ? 'b' : 'a' }, d.owner ? { o: 1 } : d.until ? { u: d.until } : {}, exp ? { x: 1 } : {});
   }
   const pin = st.pin && st.pin.hash ? { salt: st.pin.salt, iter: st.pin.iter, hash: st.pin.hash } : null;
-  return { v: 1, issued: now, pin, devices, graceDays: 7 };
+  const p = { v: 1, issued: now, pin, devices, graceDays: 7 };
+  if (Object.keys(st.torrents || {}).length) {
+    p.torrents = {};
+    for (const [id, l] of Object.entries(st.torrents)) p.torrents[id] = l.map(({ title, ...x }) => x); // eslint-disable-line no-unused-vars
+  }
+  return p;
 }
