@@ -51,6 +51,44 @@ export function sha1(u8) {
   }
   return [a, b, c, d, e].map((v) => ('0000000' + (v >>> 0).toString(16)).slice(-8)).join('');
 }
+// ---- MIS VIDEOS (2026-12-26): videos propios por enlace directo o de Google Drive. access.json > links: [{ h, u, title, n, gb?, img?, t }]
+// u = "gdrive:<id>[:<resourcekey>]" o la direccion tal cual; h = hash inventado, para que todo lo demas lo trate como un torrent
+export function linkUrl(u) {
+  const m = /^gdrive:([\w-]+)(?::([\w-]+))?$/.exec(String(u || ''));
+  return m ? 'https://drive.usercontent.google.com/download?id=' + m[1] + '&export=download&confirm=t' + (m[2] ? '&resourcekey=' + m[2] : '') : String(u || '');
+}
+export const linkHash = (u) => sha1(new TextEncoder().encode('arcora-link:' + u));
+export function parseLink(text) {
+  let x;
+  try { x = new URL(String(text || '').trim()); } catch (e) { throw new Error('Ese enlace no es válido.'); }
+  if (!/^https?:$/.test(x.protocol)) throw new Error('Ese enlace no es válido.');
+  if (x.username || x.password) throw new Error('Ese enlace lleva un usuario o contraseña y la lista es pública. Usa uno sin datos de acceso.');
+  const host = x.hostname.toLowerCase();
+  let u = '', n = '';
+  if (/(^|\.)(drive|docs)\.google\.com$|^drive\.usercontent\.google\.com$/.test(host)) {
+    if (/\/folders\//.test(x.pathname)) throw new Error('Ese enlace es de una carpeta. Abre el video y copia su propio enlace.');
+    const id = (/\/file\/(?:u\/\d+\/)?d\/([\w-]{10,})/.exec(x.pathname) || [])[1] || (/^[\w-]{10,}$/.exec(x.searchParams.get('id') || '') || [])[0];
+    if (!id) throw new Error('No reconozco ese enlace de Google Drive. Usa Compartir > Copiar enlace.');
+    const rk = x.searchParams.get('resourcekey') || '';
+    u = 'gdrive:' + id + (/^[\w-]+$/.test(rk) ? ':' + rk : ''); n = 'Google Drive';
+  } else {
+    if (/(^|\.)mediafire\.com$/.test(host)) throw new Error('MediaFire todavía no funciona aquí. Sube el video a Google Drive o usa un enlace directo.');
+    if (/^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|0\.|\[)/.test(host) || !/\./.test(host)) throw new Error('Ese enlace solo abre dentro de tu red.');
+    if (!VIDEO.test(x.pathname)) throw new Error('Tiene que ser un enlace de Google Drive o uno que termine en .mp4, .mkv, etc.');
+    x.hash = ''; u = x.href; n = x.pathname.split('/').pop();
+    try { n = decodeURIComponent(n); } catch (e) { /* se queda asi */ }
+  }
+  if (u.length > 1500) throw new Error('Ese enlace es demasiado largo.');
+  return { h: linkHash(u), u, n: n.slice(0, 200) };
+}
+// para la pestana MIS VIDEOS, el mas nuevo primero. La miniatura: la guardada o la que hace Google Drive
+export function misVideos(links) {
+  return (Array.isArray(links) ? links : []).slice().sort((a, b) => (b.t || 0) - (a.t || 0)).map((x) => {
+    const d = /^gdrive:([\w-]+)/.exec(x.u);
+    return { id: 'mv' + x.h.slice(0, 10), name: x.title, hash: x.h, img: x.img || (d ? 'https://drive.google.com/thumbnail?id=' + d[1] + '&sz=w640' : '') };
+  });
+}
+export const linkOf = (links, hash) => (Array.isArray(links) ? links : []).find((x) => x.h === String(hash || '').toLowerCase()) || null;
 export function parseTorrent(u8) {
   let p = 0, infoAt = null;
   const dec = new TextDecoder();

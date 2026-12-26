@@ -18,7 +18,7 @@ export const normCode = (c) => { const s = String(c || '').toUpperCase().replace
 const kindOf = (c) => (/^\s*(AND|PC)\s*-?\s*[0-9A-Z]{5}\s*$/i.exec(String(c || '')) || [])[1];
 
 export function readState(raw) {
-  const st = { pin: (raw && raw.pin) || null, devices: (raw && raw.devices) || {}, torrents: (raw && raw.torrents) || {} };
+  const st = { pin: (raw && raw.pin) || null, devices: (raw && raw.devices) || {}, torrents: (raw && raw.torrents) || {}, links: (raw && Array.isArray(raw.links) && raw.links) || [] };
   // TVs autorizadas antes de los vencimientos: su prueba de 2 meses cuenta desde que se registraron
   for (const d of Object.values(st.devices)) if (!d.owner && d.state !== 'blocked' && !d.until) { d.since = d.since || d.t || Date.now(); d.until = addMonths(d.since, TRIAL_MONTHS); d.plan = 'trial'; }
   return st;
@@ -93,6 +93,19 @@ export function removeTorrent(st, id, h) {
   if (left.length) st.torrents[id] = left; else delete st.torrents[id];
   return '';
 }
+// MIS VIDEOS: videos propios por enlace (ver public/propias-core.js). o = { h, u, title, n, gb, img }
+export function addLink(st, o, now = Date.now()) {
+  const h = String((o && o.h) || '').toLowerCase(), u = String((o && o.u) || ''), title = String((o && o.title) || '').trim().slice(0, 120);
+  if (!/^[0-9a-f]{40}$/.test(h) || !title) return 'Faltan el titulo o el enlace.';
+  if (u.length > 1600 || !/^(gdrive:[\w-]{10,}(:[\w-]+)?|https?:\/\/[^\s@/]+\/\S+)$/i.test(u)) return 'Ese enlace no es valido.';
+  const x = { h, u, title, n: String(o.n || '').slice(0, 200), t: now };
+  if (o.gb > 0) x.gb = Number(o.gb);
+  // imagen de internet o la miniatura chica que saca la PC (la lista la descargan todas las apps: tiene que pesar poco)
+  if (/^https:\/\/[^\s"'<>]{4,500}$/.test(o.img || '') || /^data:image\/jpeg;base64,[A-Za-z0-9+/=]{100,9000}$/.test(o.img || '')) x.img = o.img;
+  st.links = [x].concat(st.links.filter((y) => y.h !== h)).slice(0, 60);
+  return '';
+}
+export function removeLink(st, h) { st.links = st.links.filter((y) => y.h !== String(h).toLowerCase()); return ''; }
 // la lista publica que firman la PC o GitHub: sin nombres ni codigos, solo un resumen de cada codigo y su estado
 export function buildPolicy(st, devKey, now = Date.now()) {
   const devices = {};
@@ -107,5 +120,6 @@ export function buildPolicy(st, devKey, now = Date.now()) {
     p.torrents = {};
     for (const [id, l] of Object.entries(st.torrents)) p.torrents[id] = l.map(({ title, ...x }) => x); // eslint-disable-line no-unused-vars
   }
+  if ((st.links || []).length) p.links = st.links.map(({ n, ...x }) => x); // con su nombre: es lo que ensena MIS VIDEOS // eslint-disable-line no-unused-vars
   return p;
 }

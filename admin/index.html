@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com https://v3-cinemeta.strem.io; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self' https://api.github.com https://v3-cinemeta.strem.io; base-uri 'none'; form-action 'none'">
 <title>ARCORA · Administración</title>
 <link rel="stylesheet" href="panel.css">
 </head>
@@ -19,8 +19,9 @@
   </section>
   <section id="app" hidden>
     <p id="warn" class="warn" hidden></p>
-    <nav><button id="goUsers" type="button" aria-pressed="true">Usuarios</button><button id="goPro" type="button" aria-pressed="false">Mis torrents</button></nav>
+    <nav><button id="goUsers" type="button" aria-pressed="true">Usuarios</button><button id="goPro" type="button" aria-pressed="false">Mis torrents</button><button id="goVid" type="button" aria-pressed="false">Mis videos</button></nav>
     <div id="pro" class="pro" hidden></div>
+    <div id="vid" class="pro" hidden></div>
     <div id="users">
     <div class="add">
       <input id="code" placeholder="Código, ej. TV-7K3QX" autocapitalize="characters" autocomplete="off" aria-label="Código">

@@ -1,7 +1,8 @@
 // Administracion de usuarios desde cualquier navegador: lee y guarda access.json en el repositorio privado de GitHub.
 // La pagina es publica y no trae datos: sin la clave de acceso no muestra ni cambia nada.
-import { readState, listDevices, setDevice, removeDevice, addTorrent, removeTorrent, normCode, ALPH, CODE_ERROR } from './access-core.js';
+import { readState, listDevices, setDevice, removeDevice, addTorrent, removeTorrent, addLink, removeLink, normCode, ALPH, CODE_ERROR } from './access-core.js';
 import { mount } from './propias-ui.js';
+import { mount as mountVideos } from './videos-ui.js';
 
 const API = 'https://api.github.com/repos/chcmgrn/arcora-admin/contents/access.json';
 const KEY = 'arcora_admin_token';
@@ -68,7 +69,7 @@ const plain = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const LABEL = { blocked: 'BLOQUEADA', owner: 'ADMIN · SIN VENCIMIENTO', expired: 'VENCIDA', trial: 'PRUEBA', active: 'ACTIVA' };
 function render() {
   if (!data) return;
-  pro.render(data.torrents);
+  pro.render(data.torrents); vid.render(data.links);
   const q = plain($('find').value.trim());
   const all = listDevices(data);
   const items = all.filter((d) => !q || plain(d.name + ' ' + d.code).includes(q));
@@ -99,9 +100,12 @@ const pro = mount($('pro'), {
   save: async (o) => ((await change((st) => addTorrent(st, o))) ? '' : 'No se guardó. ' + $('msg').textContent),
   remove: (id, h) => change((st) => removeTorrent(st, id, h)),
 });
-const go = (p) => { $('pro').hidden = !p; $('users').hidden = p; $('goPro').setAttribute('aria-pressed', p); $('goUsers').setAttribute('aria-pressed', !p); };
-$('goPro').addEventListener('click', () => go(true));
-$('goUsers').addEventListener('click', () => go(false));
+const vid = mountVideos($('vid'), {
+  save: async (o) => ((await change((st) => addLink(st, o))) ? '' : 'No se guardó. ' + $('msg').textContent),
+  remove: (h) => change((st) => removeLink(st, h)),
+});
+const VIEWS = { goUsers: 'users', goPro: 'pro', goVid: 'vid' };
+for (const b of Object.keys(VIEWS)) $(b).addEventListener('click', () => { for (const [k, v] of Object.entries(VIEWS)) { $(v).hidden = k !== b; $(k).setAttribute('aria-pressed', k === b); } });
 async function start() {
   say('');
   $('login').hidden = !!token; $('app').hidden = $('out').hidden = !token;
