@@ -1,0 +1,24 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#0b0b0f;color:#f2f2f4;font:16px/1.45 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #26262e}
+h1{margin:0;font-size:18px;letter-spacing:.08em}
+h1 span{color:#e5243b}
+main{max-width:640px;margin:0 auto;padding:16px}
+input,button{font:inherit;border-radius:10px;border:1px solid #34343f;background:#16161d;color:inherit;padding:11px 12px}
+input{width:100%;margin:0 0 8px}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+button.main{background:#e5243b;border-color:#e5243b;font-weight:600;width:100%}
+.add{margin-bottom:18px}
+.dev{border:1px solid #26262e;border-radius:12px;padding:12px;margin:0 0 10px}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.top b{font-family:ui-monospace,monospace}
+.top span{flex:1;min-width:110px}
+.badge{font-size:12px;font-style:normal;border:1px solid #34343f;border-radius:20px;padding:2px 9px}
+.ok{color:#6fdc8c}.soon{color:#ffc857}.bad{color:#ff6b7a}
+.info{color:#a5a5b0;font-size:14px;margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btns button{font-size:14px;padding:8px 11px}
+.warn{border:1px solid #ffc857;color:#ffc857;border-radius:10px;padding:10px 12px}
+#msg{position:sticky;bottom:0;background:#0b0b0f;padding:10px 0;margin:0;color:#a5a5b0}
