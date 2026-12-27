@@ -4,24 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ARCORA Cinema · Tu pantalla puede mucho más</title>
-<meta name="description" content="Qué es un torrent, cómo llega la película a tu TV y por qué se ve y se escucha mejor que en una plataforma comercial. Una introducción sin tecnicismos.">
-<meta name="theme-color" content="#0d0c0b">
+<meta name="description" content="Imagen y sonido originales, latino o subtitulada, cuatro temas y cero anuncios. En tu TV Samsung y en tu Android.">
+<meta name="theme-color" content="#ECE7DB">
 <link rel="canonical" href="https://chcmgrn.github.io/arcora-updates/conoce/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ARCORA Cinema · Tu pantalla puede mucho más">
-<meta property="og:description" content="Qué es un torrent, cómo llega la película a tu TV y por qué se ve y se escucha mejor que en una plataforma comercial. Una introducción sin tecnicismos.">
+<meta property="og:description" content="Imagen y sonido originales, latino o subtitulada, cuatro temas y cero anuncios. En tu TV Samsung y en tu Android.">
 <meta property="og:url" content="https://chcmgrn.github.io/arcora-updates/conoce/">
-<meta property="og:image" content="https://chcmgrn.github.io/arcora-updates/img/conoce-portada.jpg">
-<meta property="og:image:width" content="1440">
-<meta property="og:image:height" content="615">
+<meta property="og:image" content="https://chcmgrn.github.io/arcora-updates/img/arcora-muestra2.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
 <meta property="og:locale" content="es_MX">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ARCORA Cinema · Tu pantalla puede mucho más">
-<meta name="twitter:description" content="Qué es un torrent, cómo llega la película a tu TV y por qué se ve y se escucha mejor que en una plataforma comercial. Una introducción sin tecnicismos.">
-<meta name="twitter:image" content="https://chcmgrn.github.io/arcora-updates/img/conoce-portada.jpg">
+<meta name="twitter:description" content="Imagen y sonido originales, latino o subtitulada, cuatro temas y cero anuncios. En tu TV Samsung y en tu Android.">
+<meta name="twitter:image" content="https://chcmgrn.github.io/arcora-updates/img/arcora-muestra2.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;700&family=Archivo+Black&display=swap" rel="stylesheet">
-<style>html,body{margin:0;background:#0d0c0b;color:#E9E5DC}</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;700&family=Archivo+Black&family=Anton&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#ECE7DB;color:#171614;scroll-behavior:smooth}</style>
 </head>
 <body>
 <noscript><p style="padding:2rem;font-family:sans-serif">Activa JavaScript para ver esta p&aacute;gina.</p></noscript>
@@ -30,6 +30,7 @@
 // ARCORA: "Como funciona" (2026-12-15). Explica, para alguien que nunca ha oido de torrents, como llega la pelicula a su TV
 // y que ventajas tiene frente a las plataformas comerciales. Es una capa encima del catalogo (no una pagina aparte) para que
 // llegue igual a la PC, a las TV Samsung (va dentro de index.html en la actualizacion) y a la app Android.
+// 2026-12-27: rehecha como pagina de presentacion con el estilo actual (papel, rojo, Anton, piezas geometricas), los cuatro temas y cine clasico.
 // Se abre con la pestana "05/ COMO FUNCIONA" o con la direccion /#conoce. En la TV: arriba/abajo desplazan, Atras cierra.
 (function () {
   'use strict';
@@ -41,308 +42,178 @@
   var WEB = 'https://chcmgrn.github.io/arcora-updates/img/';
   var BASE = SOLO ? WEB : 'brand/';
 
+  var PIEZAS = "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 748 316%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%234AABD4%22/%3E%3Cg transform=%22translate(108 0)%22%3E%3Cpath fill=%22%23171614%22 d=%22M50 0H100V100H50z%22/%3E%3Cpath fill=%22%23F27B21%22 d=%22M0 100V0L50 100z%22/%3E%3C/g%3E%3Cg transform=%22translate(216 0)%22%3E%3Cpath fill=%22%23FECA00%22 d=%22M0 0a50 50 0 0 1 0 100z%22/%3E%3Cpath fill=%22%23171614%22 d=%22M100 0a50 50 0 0 0 0 100z%22/%3E%3C/g%3E%3Cg transform=%22translate(324 0)%22%3E%3Cpath fill=%22%23F8401C%22 d=%22M0 100L100 0V100z%22/%3E%3C/g%3E%3Cg transform=%22translate(432 0) rotate(90 50 50)%22%3E%3Cpath fill=%22%23F27B21%22 d=%22M0 0a50 50 0 0 1 0 100z%22/%3E%3Cpath fill=%22%234AABD4%22 d=%22M100 0a50 50 0 0 0 0 100z%22/%3E%3C/g%3E%3Cg transform=%22translate(540 0)%22%3E%3Cpath fill=%22%231F5F7E%22 d=%22M0 0L50 100V0z%22/%3E%3Cpath fill=%22%23171614%22 d=%22M50 100L100 0H50z%22/%3E%3C/g%3E%3Cg transform=%22translate(648 0)%22%3E%3Cpath fill=%22%23FECA00%22 d=%22M0 0H50V100H0z%22/%3E%3Cpath fill=%22%23F8401C%22 d=%22M50 0a50 50 0 0 1 0 100z%22/%3E%3C/g%3E%3Cg transform=%22translate(0 108)%22%3E%3Cpath fill=%22%23F8401C%22 d=%22M0 0L50 100V0z%22/%3E%3Cpath fill=%22%231F5F7E%22 d=%22M50 100L100 0H50z%22/%3E%3C/g%3E%3Cg transform=%22translate(108 108) rotate(90 50 50)%22%3E%3Cpath fill=%22%23171614%22 d=%22M0 100L100 0V100z%22/%3E%3C/g%3E%3Cg transform=%22translate(216 108) rotate(180 50 50)%22%3E%3Cpath fill=%22%234AABD4%22 d=%22M0 0H50V100H0z%22/%3E%3Cpath fill=%22%23FECA00%22 d=%22M50 0a50 50 0 0 1 0 100z%22/%3E%3C/g%3E%3Cg transform=%22translate(324 108) rotate(90 50 50)%22%3E%3Cpath fill=%22%23171614%22 d=%22M50 0a50 50 0 0 0 0 100z%22/%3E%3Cpath fill=%22%23F8401C%22 d=%22M50 0a50 50 0 0 1 0 100z%22/%3E%3C/g%3E%3Cg transform=%22translate(432 108)%22%3E%3Cpath fill=%22%23F27B21%22 d=%22M0 0V100H50z%22/%3E%3Cpath fill=%22%231F5F7E%22 d=%22M100 0V100H50z%22/%3E%3C/g%3E%3Cg transform=%22translate(540 108)%22%3E%3Cpath fill=%22%23F8401C%22 d=%22M0 0a50 50 0 0 1 0 100z%22/%3E%3Cpath fill=%22%23FECA00%22 d=%22M100 0a50 50 0 0 0 0 100z%22/%3E%3C/g%3E%3Cg transform=%22translate(648 108) rotate(270 50 50)%22%3E%3Cpath fill=%22%234AABD4%22 d=%22M0 100L100 0V100z%22/%3E%3C/g%3E%3Cg transform=%22translate(0 216)%22%3E%3Cpath fill=%22%231F5F7E%22 d=%22M0 0a50 50 0 0 1 0 100z%22/%3E%3Cpath fill=%22%23F27B21%22 d=%22M100 0a50 50 0 0 0 0 100z%22/%3E%3C/g%3E%3Cg transform=%22translate(108 216) rotate(90 50 50)%22%3E%3Cpath fill=%22%23F8401C%22 d=%22M50 0a50 50 0 0 0 0 100z%22/%3E%3Cpath fill=%22%23FECA00%22 d=%22M50 0a50 50 0 0 1 0 100z%22/%3E%3C/g%3E%3Cg transform=%22translate(216 216)%22%3E%3Cpath fill=%22%23171614%22 d=%22M0 100L50 0V100z%22/%3E%3Cpath fill=%22%234AABD4%22 d=%22M50 0L100 100H50z%22/%3E%3C/g%3E%3Cg transform=%22translate(324 216)%22%3E%3Cpath fill=%22%23F27B21%22 d=%22M0 0H50V100H0z%22/%3E%3Cpath fill=%22%23F8401C%22 d=%22M50 0H100V100z%22/%3E%3C/g%3E%3Ccircle cx=%22482%22 cy=%22266%22 r=%2250%22 fill=%22%231F5F7E%22/%3E%3Cg transform=%22translate(540 216) rotate(180 50 50)%22%3E%3Cpath fill=%22%23FECA00%22 d=%22M50 0H100V100H50z%22/%3E%3Cpath fill=%22%23171614%22 d=%22M0 100V0L50 100z%22/%3E%3C/g%3E%3Cg transform=%22translate(648 216)%22%3E%3Cpath fill=%22%23F27B21%22 d=%22M50 0a50 50 0 0 0 0 100z%22/%3E%3Cpath fill=%22%23171614%22 d=%22M50 0a50 50 0 0 1 0 100z%22/%3E%3C/g%3E%3C/svg%3E";
   var CSS = [
-    '.cx{position:fixed;inset:0;z-index:2147482000;background:#0d0c0b;color:#E9E5DC;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:"Archivo",sans-serif;line-height:1.55}',
-    '.cx[hidden]{display:none}',
-    '.cx *{box-sizing:border-box}',
-    '.cx-in{max-width:68rem;margin:0 auto;padding:0 1.5rem 5rem}',
-    '.cx-top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;background:linear-gradient(rgba(13,12,11,.97) 72%,rgba(13,12,11,0))}',
-    '.cx-top b{font-family:"Archivo Black",sans-serif;letter-spacing:.14em;font-size:.85rem}',
-    '@media (max-width:640px){.cx-top b{font-size:.72rem;letter-spacing:.1em}.cx-top{padding:.8rem 1.2rem}.cx-in{padding:0 1.2rem 4rem}}',
-    '.cx-x{white-space:nowrap;flex:0 0 auto;margin-left:1rem;background:none;border:1px solid rgba(233,229,220,.35);color:#E9E5DC;font:inherit;font-size:.8rem;letter-spacing:.12em;padding:.55rem 1rem;cursor:pointer}',
-    '.cx-x:hover,.cx-x:focus{background:#D94732;border-color:#D94732;outline:none}',
-    '.cx h1,.cx h2{font-family:"Archivo Black",sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.08;margin:0}',
-    '.cx-hero{padding:4.5rem 0 3.5rem;border-bottom:1px solid rgba(233,229,220,.14)}',
-    '.cx-cover{position:relative;margin-top:-4.2rem;height:min(72vh,46vw);min-height:15rem;overflow:hidden;background:#0d0c0b}',
-    '.cx-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%}',
-    '.cx-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,11,.55) 0%,rgba(13,12,11,0) 22%,rgba(13,12,11,0) 48%,rgba(13,12,11,.82) 82%,#0d0c0b 100%)}',
-    '.cx-cover + .cx-in .cx-hero{position:relative;z-index:1;margin-top:-10rem;padding-top:0}',
-    '.cx-cover + .cx-in .cx-hero h1,.cx-cover + .cx-in .cx-hero .cx-kick{text-shadow:0 2px 18px rgba(0,0,0,.7)}',
-    '@media (max-width:700px){.cx-cover{margin-top:0;height:auto;min-height:0;aspect-ratio:4/3}.cx-cover img{object-position:64% 45%}.cx-cover + .cx-in .cx-hero{margin-top:-2.5rem}}',
-    '.cx-kick{font-size:.78rem;letter-spacing:.22em;color:#D94732;margin:0 0 1rem;font-weight:700}',
-    '.cx h1{font-size:clamp(2.3rem,6vw,4.4rem);max-width:15ch}',
-    '.cx-demo-vid{margin:2.4rem 0 0;max-width:56rem}',
-    '.cx-apk{margin:2rem 0 0;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.1rem 1.3rem}',
-    '@media (max-width:640px){.cx-apk{grid-template-columns:1fr;gap:.6rem}.cx-apk p{margin-bottom:.9rem!important}}',
-    '.cx-apk .cx-apk-btn span{display:flex;flex-direction:column;text-align:left}',
-    '.cx-apk .cx-apk-btn small{font-size:.72rem;letter-spacing:.08em;font-weight:400;opacity:.9;margin-top:.25rem;text-transform:none}',
-    '.cx-apk .cx-apk-tv{background:#315D82}',
-    '.cx-apk .cx-apk-btn{margin:0;display:inline-flex;align-items:center;gap:.7rem;text-decoration:none}',
-    '.cx-apk svg{width:1.5rem;height:1.5rem}',
-    '.cx-apk p{margin:0!important;max-width:24rem!important;font-size:.85rem!important;line-height:1.45!important;color:rgba(233,229,220,.65)!important}',
-    '.cx-screen{position:relative;padding:.55rem;background:linear-gradient(160deg,#2b2825,#151413);border:1px solid rgba(233,229,220,.16);box-shadow:0 30px 80px rgba(0,0,0,.55)}',
-    '.cx-screen video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:cover}',
-    '.cx-demo-vid figcaption{margin-top:.8rem;font-size:.72rem;letter-spacing:.2em;color:rgba(233,229,220,.6);font-weight:700}',
-    '.cx-solo .cx-x{display:none}',
-    '.cx-solo{position:relative;inset:auto;min-height:100vh;overflow:visible}',
-    '.cx-lead{font-size:1.2rem;max-width:40rem;margin:1.4rem 0 0;color:rgba(233,229,220,.82)}',
-    '.cx-sec{padding:3.6rem 0;border-bottom:1px solid rgba(233,229,220,.14)}',
-    '.cx-n{font-size:.78rem;letter-spacing:.22em;color:#D94732;font-weight:700;margin:0 0 .8rem}',
-    '.cx h2{font-size:clamp(1.7rem,4vw,2.7rem);max-width:22ch;margin-bottom:1.2rem}',
-    '.cx p{max-width:44rem;margin:.8rem 0;color:rgba(233,229,220,.86);font-size:1.05rem}',
-    '.cx strong{color:#fff}',
-    '.cx-h3{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(1.2rem,2.6vw,1.6rem);margin:3rem 0 .6rem;color:#fff;line-height:1.15}',
-    '.cx-vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem;margin-top:1.4rem}',
-    '.cx-vs>div{border:1px solid rgba(233,229,220,.16);padding:1.3rem 1.4rem;background:rgba(233,229,220,.03)}',
-    '.cx-vs b{display:block;font-size:.75rem;letter-spacing:.18em;color:rgba(233,229,220,.6);margin-bottom:.6rem}',
-    '.cx-vs ol{margin:0;padding-left:1.2rem;color:rgba(233,229,220,.72)}',
-    '.cx-vs li{margin:.35rem 0;font-size:.95rem}',
-    '.cx-vs .cx-vs-us{border-color:#D94732;background:rgba(217,71,50,.07)}',
-    '.cx-vs .cx-vs-us b{color:#D94732}.cx-vs .cx-vs-us ol{color:#fff}.cx-vs .cx-vs-us p{margin:.9rem 0 0;font-size:.98rem}',
-    '.cx-quote{font-family:"Archivo Black",sans-serif;font-size:clamp(1.15rem,2.4vw,1.5rem)!important;line-height:1.3;color:#fff!important;border-left:3px solid #D94732;padding-left:1.1rem;margin-top:2.4rem!important;max-width:46rem!important}',
-    '.cx-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-top:1.8rem}',
-    '.cx-card{border:1px solid rgba(233,229,220,.16);padding:1.3rem 1.3rem 1.1rem;background:rgba(233,229,220,.03)}',
-    '.cx-card h3{margin:0 0 .45rem;font-size:1rem;letter-spacing:.06em;font-weight:700;color:#fff}',
-    '.cx-card p{font-size:.95rem;margin:0}',
-    '.cx-card .cx-tag{display:inline-block;font-size:.7rem;letter-spacing:.16em;font-weight:700;color:#0d0c0b;background:#E9E5DC;padding:.2rem .5rem;margin-bottom:.8rem}',
-    // rompecabezas de piezas
-    '.cx-demo{margin:2rem 0 .5rem;border:1px solid rgba(233,229,220,.16);padding:1.4rem;background:#121110}',
-    '.cx-peers{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}',
-    '.cx-peer{font-size:.72rem;letter-spacing:.1em;padding:.35rem .6rem;border:1px solid rgba(233,229,220,.25);color:rgba(233,229,220,.75)}',
-    '.cx-peer.on{border-color:#D94732;color:#fff}',
-    '.cx-grid{display:grid;grid-template-columns:repeat(24,1fr);gap:3px}',
-    '.cx-pc{aspect-ratio:1;background:rgba(233,229,220,.1);transition:background .35s}',
-    '.cx-pc.got{background:#E9E5DC}.cx-pc.play{background:#D94732}',
-    '.cx-cap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;letter-spacing:.08em;color:rgba(233,229,220,.7);margin-top:.8rem}',
-    '.cx-cap i{font-style:normal;display:inline-block;width:.7rem;height:.7rem;margin-right:.4rem;vertical-align:-1px}',
-    // pasos
-    '.cx-steps{list-style:none;padding:0;margin:1.8rem 0 0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}',
-    '.cx-steps li{border-top:2px solid #D94732;padding:1rem 0 0}',
-    '.cx-steps b{display:block;font-family:"Archivo Black",sans-serif;font-size:1.9rem;color:#D94732;line-height:1}',
-    '.cx-steps h3{margin:.6rem 0 .35rem;font-size:1.02rem;color:#fff;letter-spacing:.03em}',
-    '.cx-steps p{font-size:.95rem;margin:0}',
-    // comparativa
-    '.cx-tbl{width:100%;border-collapse:collapse;margin-top:1.8rem;font-size:.98rem}',
-    '.cx-tbl th,.cx-tbl td{text-align:left;vertical-align:top;padding:1rem .9rem;border-bottom:1px solid rgba(233,229,220,.14)}',
-    '.cx-tbl thead th{font-size:.75rem;letter-spacing:.16em;color:rgba(233,229,220,.6);font-weight:700}',
-    '.cx-tbl thead th.cx-us{color:#D94732}',
-    '.cx-tbl tbody th{font-weight:700;color:#fff;width:22%}',
-    '.cx-tbl td{color:rgba(233,229,220,.72);width:39%}',
-    '.cx-tbl td.cx-us{color:#fff;background:rgba(217,71,50,.07);border-left:2px solid #D94732}',
-    '@media (max-width:700px){.cx-tbl thead{display:none}.cx-tbl,.cx-tbl tbody,.cx-tbl tr,.cx-tbl th,.cx-tbl td{display:block;width:100%}',
-    '.cx-tbl tr{border:1px solid rgba(233,229,220,.14);margin-bottom:.9rem}.cx-tbl th,.cx-tbl td{border:0;padding:.7rem 1rem}',
-    '.cx-tbl td:before{display:block;font-size:.68rem;letter-spacing:.16em;font-weight:700;margin-bottom:.25rem;color:rgba(233,229,220,.5)}',
-    '.cx-tbl td:nth-of-type(1):before{content:"PLATAFORMA COMERCIAL"}.cx-tbl td.cx-us:before{content:"ARCORA";color:#D94732}}',
-    '.cx-exu{margin-top:2.6rem;border:1px solid rgba(233,229,220,.18);border-left:3px solid #315D82;background:rgba(49,93,130,.10);padding:1.5rem 1.6rem}',
-    '.cx-exu h3{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(1.15rem,2.4vw,1.5rem);margin:.2rem 0 .7rem;color:#fff;line-height:1.2}',
-    '.cx-exu .cx-tag{display:inline-block;font-size:.7rem;letter-spacing:.16em;font-weight:700;color:#fff;background:#315D82;padding:.2rem .5rem;margin-bottom:.8rem}',
-    '.cx-exu .cx-list li{border-bottom-color:rgba(233,229,220,.08)}',
-    '.cx-note{font-size:.82rem!important;color:rgba(233,229,220,.55)!important;margin-top:1rem!important}',
-    // formatos
-    '.cx-fmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1px;background:rgba(233,229,220,.14);border:1px solid rgba(233,229,220,.14);margin-top:1.8rem}',
-    '.cx-fmt div{background:#0d0c0b;padding:1.2rem}',
-    '.cx-fmt b{display:block;font-family:"Archivo Black",sans-serif;font-size:1.15rem;letter-spacing:.04em;color:#fff;margin-bottom:.35rem}',
-    '.cx-fmt span{font-size:.92rem;color:rgba(233,229,220,.75)}',
-    // guia
-    '.cx-quiz{display:grid;gap:.6rem;margin-top:1.6rem;max-width:44rem}',
-    '.cx-q{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;text-align:left;background:rgba(233,229,220,.03);border:1px solid rgba(233,229,220,.18);color:#E9E5DC;font:inherit;font-size:1rem;padding:.95rem 1.1rem;cursor:pointer}',
-    '.cx-q em{font-style:normal;font-size:.75rem;letter-spacing:.14em;font-weight:700;padding:.3rem .6rem;border:1px solid rgba(233,229,220,.3);white-space:nowrap}',
-    '.cx-q[aria-pressed=true]{border-color:#D94732}.cx-q[aria-pressed=true] em{background:#D94732;border-color:#D94732;color:#fff}',
-    '.cx-q:focus{outline:2px solid #E9E5DC;outline-offset:2px}',
-    '.cx-res{margin-top:1.3rem;max-width:44rem;border-left:3px solid #D94732;padding:.4rem 0 .4rem 1.1rem}',
-    '.cx-res p{margin:.35rem 0}',
-    '.cx-list{margin:1.2rem 0 0;padding:0;list-style:none;max-width:44rem}',
-    '.cx-list li{padding:.75rem 0 .75rem 1.6rem;border-bottom:1px solid rgba(233,229,220,.1);position:relative;color:rgba(233,229,220,.86)}',
-    '.cx-list li:before{content:"";position:absolute;left:0;top:1.3rem;width:.7rem;height:2px;background:#D94732}',
-    '.cx-end{padding:4.5rem 0 1rem;text-align:left}',
-    '.cx-go{display:inline-block;margin-top:1.6rem;background:#D94732;color:#fff;border:0;font:inherit;font-weight:700;letter-spacing:.14em;font-size:.95rem;padding:1rem 1.6rem;cursor:pointer}',
-    '.cx-go:focus,.cx-go:hover{outline:2px solid #E9E5DC;outline-offset:3px}',
-    '@media (prefers-reduced-motion:reduce){.cx-pc{transition:none}}',
-    // en la TV la letra ya crece sola (rem); solo se aprieta un poco el ancho
-    'html.tv-mode .cx-in{max-width:80rem}'
+    "#arcoraConoce{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147482000;background:url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEAAQMAAABmvDolAAAABlBMVEUXFhQXFhSURP1ZAAAAAnRSTlMAQABPjKgAAALRSURBVHja1Vo7cuMwDH1EtBoVLli6SKFiD6Byiy10FFV7Dh1NR8gRUqZU4ULj8dhb2I5FmgT4izJBZYkwATx8CNAGbqThIIWCZEvo7h8IQA9gBtAKm1QJK/G0f4aDrOcZADD5GD6AvSTl1Xp+sRnOx9JueLm74pS+x879WpHgh8vFdPzOx0gOuNc0Gk/N03obaVATwNPj2yknwBtAjR6oAQCLzV6lpnWbaaaA9JMVajSDxWPm9XXtWr+sPtcumX+mh4iji+EXQOswesKaALIwNnPqrefzfBcKnxoN15maUHao0XWNY/gbEidjI4fsmJq2opkUscOUJoI7VgtVXYrQgBLrnswWmu8UYd8+BWqGaiayW2/aS8JjjuVPlBorD0q2LVGKmMVykr43FdWCioAql7CvQbc29e8FAx014GgwzFyrtvhY6IrVbHqVeL/v15h4eE8sw0dUbpo97eIBavDW+pva/6RyWt8qiHZkM63P7cFxMt6sGA9gT3ntroc6pGCS6ym21ZFp4NKeuMX3ryk3Y+wKSei6B7GE09+fniRIYERUgeWMgjtflXoMUUBjMAXvULHeU0VDI2MqCp8+uqwGg7JCTlRXGIGVv4ttVrBQthXJZip3h0fOoatfBX8fM/e2d4Y+IkZyeo/2Wy4KdqLr2lU4u4w+HFBmYKlYriFtSmrZBqKK6TBi5FThM1CSswkoM7oUGyK1BLnmcAtKf52MSCUxnO4MmhlOCArtzOlAF4fjHi8aOvPjzuJX8j0CqJ4LbLIa8aj7UZyL391HJkUtub9++Jw2VU2VuKvIuoFwy9ObXwlvQb/xk6lzHb7aExyf4+S8Yni7Hr6R3lIxP1xsmT45Lfsmeg6pYqti84jj3p3sgYOJt04Kgm5ztCf/lhTQm2ivUpOfQUelTG/vQBIwZ2mHENlNTmEhZh+yVFw2TiNBTouC/wJAym+ZRa7EAGD6D2nwUbN67BjkAAAAAElFTkSuQmCC\") 0 0/320px #ECE7DB;color:#171614;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:\"Archivo\",sans-serif;line-height:1.55;font-size:1rem;text-align:left}",
+    "#arcoraConoce[hidden],#arcoraConoce [hidden]{display:none!important}",
+    "#arcoraConoce *{box-sizing:border-box}",
+    "#arcoraConoce.cx-solo{position:relative;min-height:100vh;overflow:visible}",
+    "#arcoraConoce img,#arcoraConoce video{display:block;max-width:100%}",
+    "#arcoraConoce .cx-in{max-width:76rem;margin:0 auto;padding:0 2rem}",
+    "#arcoraConoce a{color:inherit}",
+    "#arcoraConoce .cx-top{position:sticky;top:0;z-index:5;background:#ECE7DB}",
+    "#arcoraConoce .cx-top:after{content:\"\";display:block;height:5px;background:linear-gradient(90deg,#F8401C 0%,#F8401C 25%,#F27B21 25%,#F27B21 50%,#FECA00 50%,#FECA00 75%,#4AABD4 75%,#4AABD4 100%)}",
+    "#arcoraConoce .cx-top .cx-in{display:flex;align-items:center;justify-content:space-between;padding-top:.8rem;padding-bottom:.8rem}",
+    "#arcoraConoce .cx-logo{width:9.4rem;height:auto}",
+    "#arcoraConoce .cx-links{display:flex;align-items:center}",
+    "#arcoraConoce .cx-links a{margin-left:1.7rem;font-size:.84rem;font-weight:700;text-decoration:none;letter-spacing:.04em}",
+    "#arcoraConoce .cx-links a:hover{color:#C52E0C}",
+    "#arcoraConoce .cx-links .cx-bt{margin-left:1.7rem;padding:.6rem 1.1rem}",
+    "#arcoraConoce .cx-bt{display:inline-flex;align-items:center;background:#171614;color:#FAF6EC!important;border:0;border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 3px 0 #000,0 9px 16px rgba(0,0,0,.18);font:700 .95rem/1.2 \"Archivo\",sans-serif;letter-spacing:.05em;padding:1rem 1.4rem;cursor:pointer;text-decoration:none;text-align:left}",
+    "#arcoraConoce .cx-bt svg{width:1.6rem;height:1.6rem;flex:0 0 auto;margin-right:.8rem}",
+    "#arcoraConoce .cx-bt small{display:block;font-size:.76rem;font-weight:400;letter-spacing:0;margin-top:.2rem}",
+    "#arcoraConoce .cx-bt:hover,#arcoraConoce .cx-bt.cx-rojo{background:#F8401C;color:#171614!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #A32E06,0 9px 16px rgba(0,0,0,.18)}",
+    "#arcoraConoce .cx-bt.cx-rojo:hover{background:#171614;color:#FAF6EC!important}",
+    "#arcoraConoce .cx-bt:active{transform:translateY(2px)}",
+    "#arcoraConoce a:focus-visible,#arcoraConoce button:focus{outline:3px solid #171614;outline-offset:3px}",
+    "#arcoraConoce h1,#arcoraConoce h2,#arcoraConoce h3{color:inherit;text-shadow:none;font-family:\"Anton\",\"Archivo Black\",sans-serif;font-weight:400;margin:0;line-height:1.12;letter-spacing:.002em;text-transform:uppercase}",
+    "#arcoraConoce h1{font-size:3.6rem;font-size:clamp(2.9rem,5.6vw,5.3rem)}",
+    "#arcoraConoce h2{font-size:2.6rem;font-size:clamp(2.1rem,4vw,3.6rem);max-width:25ch;text-wrap:balance}",
+    "#arcoraConoce h3{font-size:1.5rem}",
+    "#arcoraConoce em{font-family:inherit;font-style:normal;color:#D93512}",
+    "#arcoraConoce p{margin:1rem 0 0;max-width:40rem;font-size:1.08rem}",
+    "#arcoraConoce .cx-hero{display:grid;grid-template-columns:5fr 7fr;grid-column-gap:3.2rem;align-items:center;padding:3.8rem 0 4.2rem}",
+    "#arcoraConoce .cx-lead{font-size:1.2rem!important;color:#3A352E}",
+    "#arcoraConoce .cx-cta{display:flex;flex-wrap:wrap;margin:1.1rem -.9rem 0 0}",
+    "#arcoraConoce .cx-cta .cx-bt{margin:.9rem .9rem 0 0}",
+    "#arcoraConoce .cx-tv{margin:0;background:#171614;padding:.7rem .7rem 1.5rem;border-radius:5px;position:relative;box-shadow:0 2px 2px rgba(60,40,18,.35),12px 22px 36px rgba(74,50,22,.34)}",
+    "#arcoraConoce .cx-tv video,#arcoraConoce .cx-tv img{width:100%;height:auto;background:#000}",
+    "#arcoraConoce .cx-tv:after{content:\"\";position:absolute;left:50%;bottom:.62rem;width:2.4rem;height:4px;margin-left:-1.2rem;background:#F8401C;border-radius:2px}",
+    "#arcoraConoce .cx-pie{margin:.9rem 0 0!important;font-size:.88rem!important;color:#58524A}",
+    "#arcoraConoce .cx-tira{background:#171614;color:#ECE7DB}",
+    "#arcoraConoce .cx-tira ul{list-style:none;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);padding-top:1.7rem;padding-bottom:1.7rem}",
+    "#arcoraConoce .cx-tira li{padding:.1rem 1.4rem;border-left:4px solid #F8401C;font-size:.95rem;line-height:1.4;color:#CFC8B9}",
+    "#arcoraConoce .cx-tira li:nth-child(2){border-color:#FECA00}#arcoraConoce .cx-tira li:nth-child(3){border-color:#4AABD4}#arcoraConoce .cx-tira li:nth-child(4){border-color:#F27B21}",
+    "#arcoraConoce .cx-tira b{display:block;font:400 1.45rem/1.25 \"Anton\",\"Archivo Black\",sans-serif;color:#FAF6EC;text-transform:uppercase}",
+    "#arcoraConoce .cx-sec{padding:5.4rem 0}",
+    "#arcoraConoce .cx-duo{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:4rem;align-items:center;margin-top:4.6rem}",
+    "#arcoraConoce .cx-duo h3{font-size:1.9rem;font-size:clamp(1.6rem,2.5vw,2.2rem)}",
+    "#arcoraConoce .cx-duo.cx-inv>:first-child{order:2}",
+    "#arcoraConoce .cx-foto{border-radius:3px;overflow:hidden;box-shadow:0 1px 2px rgba(60,40,18,.35),8px 14px 26px rgba(74,50,22,.32)}",
+    "#arcoraConoce .cx-foto img{width:100%;height:auto}",
+    "#arcoraConoce .cx-idi{margin-top:1.2rem}",
+    "#arcoraConoce .cx-idi span{display:inline-block;background:#4AABD4;color:#171614;font-weight:700;font-size:.86rem;padding:.3rem .65rem;margin:.4rem .5rem 0 0;border-radius:2px}",
+    "#arcoraConoce .cx-idi span.q{background:#171614;color:#FAF6EC}",
+    "#arcoraConoce .cx-osc{background:#171614;color:#ECE7DB}",
+    "#arcoraConoce .cx-osc em{color:#FF6A41}#arcoraConoce .cx-osc p{color:#CFC8B9}#arcoraConoce .cx-osc strong{color:#fff}",
+    "#arcoraConoce .cx-osc a:focus-visible,#arcoraConoce .cx-osc button:focus{outline-color:#FECA00}",
+    "#arcoraConoce .cx-tabs{display:flex;flex-wrap:wrap;margin:2rem 0 1.4rem}",
+    "#arcoraConoce .cx-tabs button{font:700 1rem/1 \"Archivo\",sans-serif;background:none;color:#ECE7DB;border:1px solid rgba(236,231,219,.4);border-radius:2px;padding:.85rem 1.3rem;margin:0 .7rem .7rem 0;cursor:pointer}",
+    "#arcoraConoce .cx-tabs button:hover{border-color:#fff}",
+    "#arcoraConoce .cx-tabs button[aria-pressed=true]{background:#FECA00;border-color:#FECA00;color:#171614}",
+    "#arcoraConoce .cx-tema{position:relative;padding-right:11%}",
+    "#arcoraConoce .cx-tema .cx-g{width:100%;height:auto;border-radius:3px}",
+    "#arcoraConoce .cx-tema .cx-c{position:absolute;right:0;bottom:-6%;width:19%;height:auto;border:5px solid #000;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.6)}",
+    "#arcoraConoce .cx-tema-t{min-height:3.4em}",
+    "#arcoraConoce .cx-cartel{background:#F8401C;color:#171614}",
+    "#arcoraConoce .cx-cartel .cx-in{display:grid;grid-template-columns:6fr 5fr;grid-column-gap:3.5rem;align-items:center;padding-top:4.8rem;padding-bottom:4.8rem}",
+    "#arcoraConoce .cx-cartel h2{font-size:3rem;font-size:clamp(2.4rem,5vw,4.6rem)}",
+    "#arcoraConoce .cx-cartel p{font-size:1.15rem}",
+    "#arcoraConoce .cx-pz{background:#F6F1E4;padding:2rem;border-radius:3px}",
+    "#arcoraConoce .cx-pz img{width:100%;height:auto}",
+    "#arcoraConoce .cx-steps{list-style:none;padding:0;margin:2.6rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);grid-gap:2.2rem}",
+    "#arcoraConoce .cx-steps li{border-top:4px solid #F8401C;padding-top:1.1rem}",
+    "#arcoraConoce .cx-steps h3{font-size:1.35rem}",
+    "#arcoraConoce .cx-steps p{font-size:1rem;margin-top:.5rem}",
+    "#arcoraConoce .cx-demo{margin-top:3rem;display:grid;grid-template-columns:4fr 7fr;grid-column-gap:3rem;align-items:center}",
+    "#arcoraConoce .cx-demo h3{font-size:1.9rem}",
+    "#arcoraConoce .cx-peers{margin-bottom:.7rem}",
+    "#arcoraConoce .cx-peer{display:inline-block;font-size:.76rem;padding:.3rem .6rem;border:1px solid rgba(23,22,20,.3);margin:0 .4rem .4rem 0;border-radius:2px}",
+    "#arcoraConoce .cx-peer.on{background:#171614;color:#FAF6EC}",
+    "#arcoraConoce .cx-grid{display:grid;grid-template-columns:repeat(24,1fr);grid-gap:3px}",
+    "#arcoraConoce .cx-pc{padding-top:100%;background:rgba(23,22,20,.13);transition:background .35s}",
+    "#arcoraConoce .cx-pc.got{background:#171614}#arcoraConoce .cx-pc.play{background:#F8401C}",
+    "#arcoraConoce .cx-cap{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:.86rem;margin-top:.8rem;color:#3A352E}",
+    "#arcoraConoce .cx-cap span{margin-right:1rem}",
+    "#arcoraConoce .cx-cap i{display:inline-block;width:.7rem;height:.7rem;margin-right:.4rem;vertical-align:-1px}",
+    "#arcoraConoce .cx-tbl{width:100%;border-collapse:collapse;margin-top:2.4rem;background:#FAF6EC;box-shadow:0 1px 2px rgba(60,42,14,.2),0 10px 22px rgba(60,42,14,.16)}",
+    "#arcoraConoce .cx-tbl th,#arcoraConoce .cx-tbl td{text-align:left;vertical-align:top;padding:1.1rem 1.3rem;border-bottom:1px solid rgba(23,22,20,.16)}",
+    "#arcoraConoce .cx-tbl thead th{background:#171614;color:#CFC8B9;font-size:.92rem}",
+    "#arcoraConoce .cx-tbl thead th.cx-us{background:#F8401C;color:#171614}",
+    "#arcoraConoce .cx-tbl tbody th{width:19%;font:400 1.15rem/1.4 \"Anton\",\"Archivo Black\",sans-serif;text-transform:uppercase}",
+    "#arcoraConoce .cx-tbl td{width:38%;color:#58524A}",
+    "#arcoraConoce .cx-tbl td.cx-us{color:#171614;font-weight:500;background:rgba(248,64,28,.08)}",
+    "#arcoraConoce .cx-fmt{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:2rem 2.6rem;margin-top:2.6rem}",
+    "#arcoraConoce .cx-fmt b{display:block;font:400 1.4rem/1.3 \"Anton\",\"Archivo Black\",sans-serif}",
+    "#arcoraConoce .cx-fmt span{color:#CFC8B9}",
+    "#arcoraConoce .cx-guia{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:4rem;margin-top:4.6rem;align-items:start}",
+    "#arcoraConoce .cx-guia h3{font-size:1.9rem;margin-bottom:.4rem}",
+    "#arcoraConoce .cx-q{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(236,231,219,.3);color:#ECE7DB;font:500 1.05rem/1.3 \"Archivo\",sans-serif;padding:1rem .3rem;cursor:pointer}",
+    "#arcoraConoce .cx-q em{font-size:.84rem;font-weight:700;padding:.35rem .75rem;border:1px solid rgba(236,231,219,.45);color:#ECE7DB;border-radius:2px;margin-left:1rem}",
+    "#arcoraConoce .cx-q[aria-pressed=true] em{background:#FECA00;border-color:#FECA00;color:#171614}",
+    "#arcoraConoce .cx-res{background:#ECE7DB;color:#171614;padding:1.5rem 1.7rem 1.7rem;border-radius:3px}",
+    "#arcoraConoce .cx-res p,#arcoraConoce .cx-res strong{color:#171614}#arcoraConoce .cx-res p{margin:.6rem 0 0}",
+    "#arcoraConoce .cx-exu{background:#4AABD4;color:#171614}",
+    "#arcoraConoce .cx-exu .cx-in{display:grid;grid-template-columns:5fr 6fr;grid-column-gap:4rem;align-items:center;padding-top:4rem;padding-bottom:4rem}",
+    "#arcoraConoce .cx-exu p{color:#171614}",
+    "#arcoraConoce .cx-inst{display:grid;grid-template-columns:1fr 1fr;grid-gap:2rem;margin-top:2.6rem}",
+    "#arcoraConoce .cx-inst>div{background:#FAF6EC;padding:2rem 2.1rem 2.2rem;border-radius:3px;box-shadow:0 1px 2px rgba(60,42,14,.2),0 10px 22px rgba(60,42,14,.16)}",
+    "#arcoraConoce .cx-inst ol{margin:1rem 0 1.6rem;padding-left:1.3rem}",
+    "#arcoraConoce .cx-inst li{margin:.55rem 0;padding-left:.3rem}",
+    "#arcoraConoce .cx-faq{margin-top:2rem;border-top:2px solid #171614;max-width:58rem}",
+    "#arcoraConoce .cx-faq>button{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid rgba(23,22,20,.28);color:#171614;font:700 1.12rem/1.35 \"Archivo\",sans-serif;text-align:left;padding:1.15rem .3rem;cursor:pointer}",
+    "#arcoraConoce .cx-faq>button:after{content:\"+\";font-size:1.6rem;line-height:1;margin-left:1.2rem;color:#C52E0C}",
+    "#arcoraConoce .cx-faq>button[aria-expanded=true]{border-bottom-color:transparent}",
+    "#arcoraConoce .cx-faq>button[aria-expanded=true]:after{content:\"\\2212\"}",
+    "#arcoraConoce .cx-faq>div{padding:0 .3rem 1.4rem;border-bottom:1px solid rgba(23,22,20,.28)}",
+    "#arcoraConoce .cx-faq p{margin:0 0 .5rem;max-width:46rem}",
+    "#arcoraConoce .cx-fin{background:#171614;color:#ECE7DB}",
+    "#arcoraConoce .cx-fin .cx-in{padding-top:5rem;padding-bottom:3.4rem}",
+    "#arcoraConoce .cx-fin p{color:#CFC8B9}",
+    "#arcoraConoce .cx-fin .cx-logo{margin-top:4.2rem}",
+    "#arcoraConoce .cx-fin:after{content:\"\";display:block;height:10px;background:linear-gradient(90deg,#F8401C 0%,#F8401C 25%,#F27B21 25%,#F27B21 50%,#FECA00 50%,#FECA00 75%,#4AABD4 75%,#4AABD4 100%)}",
+    "#arcoraConoce .cx-note{font-size:.9rem!important;color:#58524A}",
+    "#arcoraConoce .cx-osc .cx-note,#arcoraConoce .cx-fin .cx-note{color:#A9A294}",
+    "#arcoraConoce.cx-solo section{scroll-margin-top:4.5rem}",
+    "html.tv-mode .cx-in{max-width:84rem}",
+    "@media (max-width:900px){",
+    "#arcoraConoce .cx-in{padding-left:1.3rem;padding-right:1.3rem}",
+    "#arcoraConoce .cx-links a:not(.cx-bt){display:none}",
+    "#arcoraConoce .cx-hero,#arcoraConoce .cx-duo,#arcoraConoce .cx-demo,#arcoraConoce .cx-guia,#arcoraConoce .cx-cartel .cx-in,#arcoraConoce .cx-exu .cx-in,#arcoraConoce .cx-inst{grid-template-columns:minmax(0,1fr);grid-row-gap:2rem}",
+    "#arcoraConoce .cx-hero{padding:2.3rem 0 3rem}",
+    "#arcoraConoce .cx-lead{font-size:1.1rem!important}",
+    "#arcoraConoce .cx-cta{margin-right:0}#arcoraConoce .cx-cta .cx-bt{width:100%;margin-right:0}",
+    "#arcoraConoce .cx-tira ul{grid-template-columns:1fr 1fr;grid-row-gap:1.4rem}",
+    "#arcoraConoce .cx-tira li{padding:.1rem .8rem}#arcoraConoce .cx-tira b{font-size:1.2rem}",
+    "#arcoraConoce .cx-sec{padding:3.6rem 0}",
+    "#arcoraConoce .cx-duo,#arcoraConoce .cx-guia{margin-top:3.2rem;grid-row-gap:1.5rem}#arcoraConoce .cx-duo.cx-inv>:first-child{order:0}",
+    "#arcoraConoce .cx-steps{grid-template-columns:1fr 1fr;grid-gap:1.6rem 1.3rem}",
+    "#arcoraConoce .cx-fmt{grid-template-columns:1fr 1fr;grid-gap:1.5rem 1.3rem}",
+    "#arcoraConoce .cx-pz{padding:1.2rem}",
+    "#arcoraConoce .cx-cartel .cx-in,#arcoraConoce .cx-exu .cx-in{padding-top:3.2rem;padding-bottom:3.2rem}",
+    "#arcoraConoce .cx-tabs button{padding:.8rem .75rem;margin-right:.4rem;font-size:.92rem}",
+    "#arcoraConoce .cx-inst>div{padding:1.5rem 1.3rem 1.7rem}",
+    "#arcoraConoce .cx-tbl,#arcoraConoce .cx-tbl tbody,#arcoraConoce .cx-tbl tr,#arcoraConoce .cx-tbl th,#arcoraConoce .cx-tbl td{display:block;width:100%!important}",
+    "#arcoraConoce .cx-tbl{background:none;box-shadow:none}#arcoraConoce .cx-tbl thead{display:none}",
+    "#arcoraConoce .cx-tbl tr{background:#FAF6EC;margin-bottom:1rem;border-radius:3px;overflow:hidden}",
+    "#arcoraConoce .cx-tbl th,#arcoraConoce .cx-tbl td{border:0;padding:.8rem 1.1rem}#arcoraConoce .cx-tbl tbody th{padding-bottom:0}",
+    "#arcoraConoce .cx-tbl td:before{display:block;content:\"Plataforma comercial\";font-size:.82rem;font-weight:700}",
+    "#arcoraConoce .cx-tbl td.cx-us:before{content:\"ARCORA\";color:#C52E0C}",
+    "}",
+    "@media (prefers-reduced-motion:reduce){.cx-pc{transition:none}}"
   ].join('\n');
 
   var HTML =
-    '<div class="cx-top"><b>ARCORA &middot; C&Oacute;MO FUNCIONA</b><button type="button" class="cx-x" data-cx-close>CERRAR &times;</button></div>' +
-    // portada: imagen en la app (brand/); si la TV tiene una version vieja sin el archivo, la toma de internet
-    '<div class="cx-cover"><img src="' + BASE + 'conoce-portada.jpg" alt="Amigos viendo ARCORA Cinema en la televisi&oacute;n de un videoclub" ' +
-    'onerror="if(!this.dataset.web){this.dataset.web=1;this.src=\'' + WEB + 'conoce-portada.jpg\'}else{this.parentNode.style.display=\'none\'}"></div>' +
-    '<div class="cx-in">' +
-
-    '<header class="cx-hero">' +
-    '<p class="cx-kick">UNA INTRODUCCI&Oacute;N SIN TECNICISMOS</p>' +
-    '<h1>Tu pantalla puede mucho m&aacute;s.</h1>' +
-    '<p class="cx-lead">ARCORA no es otra plataforma de streaming. Es otra forma de ver: la pel&iacute;cula <strong>tal como fue publicada</strong>, ' +
-    'con toda su imagen y todo su sonido, directo a tu televisi&oacute;n. Aqu&iacute; te explicamos c&oacute;mo es posible en cinco minutos.</p>' +
-    // pagina publica: descargas (la misma APK: app para Android y, desde ella, el instalador para TV Samsung)
-    (SOLO ? '<div class="cx-apk">' +
-      '<a class="cx-go cx-apk-btn cx-apk-tv" href="https://github.com/chcmgrn/arcora-updates/releases/latest/download/ARCORA-Instalador.apk" rel="noopener">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v1H7v-1h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4z"/></svg>' + '<span>INSTALA LA APP NATIVA EN TU SAMSUNG<small>desde tu Android</small></span></a>' +
-      '<p>Descarga <b>ARCORA Instalador</b> (&iacute;cono blanco) en tu celular Android y sigue los pasos: el celular instala ARCORA en tu TV Samsung, con su reproductor propio y toda la calidad.</p>' +
-      '<a class="cx-go cx-apk-btn" href="https://github.com/chcmgrn/arcora-updates/releases/latest/download/ARCORA.apk" rel="noopener">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.7-.4l-1.87 3.23a11.4 11.4 0 0 0-9.74 0L5.26 5.9a.4.4 0 1 0-.7.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>' + '<span>VE ARCORA EN TU ANDROID<small>tel&eacute;fono, tableta y Android TV</small></span></a>' +
-      '<p>La app directo en tu celular, tableta o Android TV. Al abrir el archivo, Android te pedir&aacute; permitir la instalaci&oacute;n.</p></div>' : '') +
-    // muestra de la interfaz: capturas reales de ARCORA (PC, ficha con fuentes, plataformas, celular)
-    '<figure class="cx-demo-vid"><div class="cx-screen"><video id="cxVid" muted loop playsinline preload="metadata" poster="' + BASE + 'arcora-muestra2.jpg" ' +
-    'aria-label="Recorrido por la interfaz de ARCORA"></video></div>' +
-    '<figcaption>AS&Iacute; SE VE ARCORA &middot; SUS CUATRO TEMAS, CON CINE CL&Aacute;SICO</figcaption></figure>' +
-    '</header>' +
-
-    // 01 streaming
-    '<section class="cx-sec"><p class="cx-n">01 &middot; LO QUE YA CONOCES</p>' +
-    '<h2>As&iacute; funcionan las plataformas que usas hoy.</h2>' +
-    '<p>Cuando pones una pel&iacute;cula en un servicio comercial, esa pel&iacute;cula vive en las computadoras de una empresa. ' +
-    'Desde ah&iacute; te mandan una <strong>copia comprimida</strong>: una versi&oacute;n m&aacute;s ligera, pensada para que millones de personas la vean al mismo tiempo sin saturar sus servidores.</p>' +
-    '<p>Comprimir es como doblar una pintura para que quepa en un sobre: llega, se ve bien de lejos, pero se pierden detalles. ' +
-    'En escenas oscuras, de lluvia, humo o mucho movimiento es donde m&aacute;s se nota. Y el sonido tambi&eacute;n viaja reducido.</p>' +
-    '</section>' +
-
-    // 02 torrents
-    // 02 para quien es + lo que hay detras de cada play (2026-12-16)
-    '<section class="cx-sec cx-who"><p class="cx-n">02 &middot; PARA QUI&Eacute;N ES ARCORA</p>' +
-    '<h2>No es para ver por ver. Es para disfrutar el cine.</h2>' +
-    '<p>Las plataformas comerciales est&aacute;n hechas para que todo arranque al instante, aunque para lograrlo tengan que recortar imagen y sonido. ' +
-    'ARCORA no compite en eso. Est&aacute; hecho para <strong>quien nota la diferencia</strong>: para quien apaga la luz, sube el volumen y quiere ver la pel&iacute;cula ' +
-    'como la imaginaron quienes la hicieron.</p>' +
-    '<div class="cx-cols">' +
-    '<div class="cx-card"><span class="cx-tag">NUESTRA RECOMENDACI&Oacute;N</span><h3>Idioma original + subt&iacute;tulos</h3>' +
-    '<p>Las voces reales de los actores y la mezcla de sonido tal como se hizo para el cine. As&iacute; es como recomendamos ver cada pel&iacute;cula y cada serie.</p></div>' +
-    '<div class="cx-card"><span class="cx-tag">SIEMPRE</span><h3>La mejor calidad disponible</h3>' +
-    '<p>Cada t&iacute;tulo muestra todas sus versiones con su resoluci&oacute;n, HDR y tipo de audio, para que elijas la que mejor aprovecha tu pantalla y tu equipo.</p></div>' +
-    '<div class="cx-card"><span class="cx-tag">A TU GUSTO</span><h3>Tambi&eacute;n en latino</h3>' +
-    '<p>Cuando quieres ver algo m&aacute;s relajado, tienes la opci&oacute;n de audio latino en los t&iacute;tulos que lo tienen. ' +
-    'Cada ficha trae los dos botones a la mano: <strong>REPRODUCIR LATINO</strong> y <strong>REPRODUCIR SUBTITULADA</strong>.</p></div>' +
-    '</div>' +
-
-    '<h3 class="cx-h3">Lo que hay detr&aacute;s de cada &laquo;play&raquo;</h3>' +
-    '<p>Ver un torrent en tu TV, sin descargarlo antes, no es algo que se haga solo. Si lo hicieras por tu cuenta en una computadora, ser&iacute;an varios programas y muchos pasos:</p>' +
-    '<div class="cx-vs">' +
-    '<div><b>POR TU CUENTA</b><ol>' +
-    '<li>Buscar la pel&iacute;cula y adivinar cu&aacute;l versi&oacute;n es buena.</li>' +
-    '<li>Descargar el archivo completo, a veces durante horas.</li>' +
-    '<li>Buscar subt&iacute;tulos en otra p&aacute;gina que coincidan con esa versi&oacute;n.</li>' +
-    '<li>Sincronizarlos a mano cuando salen antes o despu&eacute;s.</li>' +
-    '<li>Pasar todo a la TV o conectar la computadora.</li>' +
-    '<li>Pelearte con el audio para que salga por la barra de sonido.</li>' +
-    '</ol></div>' +
-    '<div class="cx-vs-us"><b>CON ARCORA</b><ol>' +
-    '<li>Eliges la pel&iacute;cula en tu TV.</li>' +
-    '<li>ARCORA busca las versiones, te muestra su calidad e idioma, consigue los subt&iacute;tulos y empieza a reproducir mientras sigue trayendo el resto.</li>' +
-    '<li>Si algo no cuadra, lo ajustas desde el control: otra fuente, otro subt&iacute;tulo, la sincron&iacute;a.</li>' +
-    '</ol><p>Todo en un solo lugar. <strong>Esa es la innovaci&oacute;n de ARCORA Cinema.</strong></p></div>' +
-    '</div>' +
-
-    '<h3 class="cx-h3">Por eso, a veces hay que esperar un poco</h3>' +
-    '<ul class="cx-list">' +
-    '<li><strong>El inicio puede tardar.</strong> ARCORA busca fuentes, pide las primeras piezas y prepara la transmisi&oacute;n hacia tu TV. ' +
-    'Es el precio de recibir el archivo original y no una copia recortada.</li>' +
-    '<li><strong>Adelantar o regresar no es instant&aacute;neo.</strong> Con un archivo en tu disco todo ya est&aacute; ah&iacute;. Aqu&iacute;, la parte a la que saltas quiz&aacute; todav&iacute;a no llega: ' +
-    'ARCORA la pide primero a las fuentes y en unos segundos contin&uacute;a. Volver a algo que ya viste suele ser m&aacute;s r&aacute;pido.</li>' +
-    '<li><strong>Los subt&iacute;tulos a veces no coinciden.</strong> Cada versi&oacute;n de una pel&iacute;cula tiene sus propios tiempos. Si no cuadran, eliges otro de la lista ' +
-    'o los adelantas y atrasas con un bot&oacute;n, sin salir de la pel&iacute;cula.</li>' +
-    '</ul>' +
-    // 2026-12-19: Exu TV, la opcion para cuando no se busca la maxima calidad
-    '<div class="cx-exu">' +
-    '<span class="cx-tag">NUEVO &middot; OPCI&Oacute;N RECOMENDADA</span>' +
-    '<h3>Y para cuando solo quieres poner algo y relajarte: Exu TV</h3>' +
-    '<p>No siempre buscas la mejor imagen. A veces quieres un partido, las caricaturas para los ni&ntilde;os o algo de fondo mientras cocinas, ' +
-    'y que empiece ya. Para esos momentos, ARCORA ahora trae integrado <strong>Exu TV</strong>.</p>' +
-    '<p>Exu TV es un proyecto independiente y de c&oacute;digo abierto, hecho por la comunidad TizenXuper TV y pensado para televisores. Re&uacute;ne en una sola app:</p>' +
-    '<ul class="cx-list">' +
-    '<li><strong>Canales en vivo</strong>: deportes, infantiles, noticias y canales tem&aacute;ticos 24/7.</li>' +
-    '<li><strong>Pel&iacute;culas, series y anime</strong> listos para ver al instante.</li>' +
-    '<li><strong>Perfiles, favoritos e historial</strong>, para que cada quien tenga lo suyo.</li>' +
-    '</ul>' +
-    '<p>Lo encuentras en la pesta&ntilde;a <strong>EXU TV</strong> de la app para TV Samsung y de la app Android. Se abre en pantalla completa y con Atr&aacute;s regresas a ARCORA. ' +
-    'Sus autores lo siguen mejorando y cada novedad suya llega sola, sin esperar una actualizaci&oacute;n de ARCORA.</p>' +
-    '<p class="cx-note">La calidad de Exu TV depende de cada canal y no es la de ARCORA: es la opci&oacute;n c&oacute;moda e inmediata. ' +
-    'Para disfrutar el cine como se hizo, el lugar sigue siendo ARCORA. Exu TV se incluye con su licencia MIT y el cr&eacute;dito a sus autores.</p>' +
-    '</div>' +
-
-    '<p class="cx-quote">Nuestro objetivo es simple: que cada pel&iacute;cula y cada serie se vean y se escuchen en tu casa con la mejor calidad que existe.</p>' +
-    '</section>' +
-
-    '<section class="cx-sec"><p class="cx-n">03 &middot; LA IDEA DETR&Aacute;S DE ARCORA</p>' +
-    '<h2>&iquest;Qu&eacute; es un torrent? Un rompecabezas compartido.</h2>' +
-    '<p>Imagina que en lugar de un solo almac&eacute;n con la pel&iacute;cula, la pel&iacute;cula se divide en <strong>miles de piezas peque&ntilde;as</strong>, ' +
-    'y muchas personas en el mundo tienen piezas de ella y las comparten.</p>' +
-    '<p>Tu aparato le pide piezas a varias de esas personas <strong>al mismo tiempo</strong> y las va acomodando en orden, como un rompecabezas que se arma solo. ' +
-    'Cada pieza se revisa con una huella digital, as&iacute; que la pel&iacute;cula que se arma es <strong>id&eacute;ntica</strong> a la original: bit por bit.</p>' +
-    '<p>Entre m&aacute;s personas comparten un t&iacute;tulo, m&aacute;s r&aacute;pido llega. Es la misma tecnolog&iacute;a que se usa desde hace m&aacute;s de veinte a&ntilde;os para distribuir archivos grandes, como sistemas operativos y videojuegos.</p>' +
-    '<div class="cx-demo" aria-hidden="true">' +
-    '<div class="cx-peers"><span class="cx-peer">FUENTE 1</span><span class="cx-peer">FUENTE 2</span><span class="cx-peer">FUENTE 3</span><span class="cx-peer">FUENTE 4</span><span class="cx-peer">FUENTE 5</span><span class="cx-peer">FUENTE 6</span></div>' +
-    '<div class="cx-grid" id="cxGrid"></div>' +
-    '<div class="cx-cap"><span><i style="background:#E9E5DC"></i>PIEZA RECIBIDA</span><span><i style="background:#D94732"></i>YA SE EST&Aacute; VIENDO</span><span id="cxCap">ARMANDO&hellip;</span></div>' +
-    '</div>' +
-    '</section>' +
-
-    // 03 como llega a la TV
-    '<section class="cx-sec"><p class="cx-n">04 &middot; DE LA RED A TU SALA</p>' +
-    '<h2>&iquest;Y c&oacute;mo termina eso en mi televisi&oacute;n?</h2>' +
-    '<p>Dentro de ARCORA hay un peque&ntilde;o motor que hace todo el trabajo por ti. No tienes que buscar archivos ni descargar nada antes de empezar.</p>' +
-    '<ol class="cx-steps">' +
-    '<li><b>1</b><h3>Eliges la pel&iacute;cula</h3><p>Ves un cat&aacute;logo con portadas, sinopsis y tr&aacute;ilers, como en cualquier plataforma.</p></li>' +
-    '<li><b>2</b><h3>ARCORA elige la mejor versi&oacute;n</h3><p>Revisa las versiones disponibles y te muestra su calidad, idioma y cu&aacute;ntas fuentes tiene, para que no adivines.</p></li>' +
-    '<li><b>3</b><h3>Empieza en segundos</h3><p>El motor pide primero las piezas del inicio. En cuanto tiene suficientes, arranca, y sigue trayendo lo que viene mientras ves: como llenar un vaso mientras bebes.</p></li>' +
-    '<li><b>4</b><h3>Tu TV hace el resto</h3><p>La televisi&oacute;n reproduce el archivo original con su propio reproductor: toda la resoluci&oacute;n, todo el color y el sonido hacia tu barra o teatro en casa.</p></li>' +
-    '</ol>' +
-    '<p class="cx-note">El motor funciona dentro de la app de la TV Samsung, dentro de la app Android o en la computadora, seg&uacute;n d&oacute;nde veas. Desde el celular tambi&eacute;n puedes mandar la pel&iacute;cula a la TV con el bot&oacute;n Transmitir.</p>' +
-    '</section>' +
-
-    // 04 comparativa
-    '<section class="cx-sec"><p class="cx-n">05 &middot; LA DIFERENCIA</p>' +
-    '<h2>Frente a frente.</h2>' +
-    '<p>No se trata de cu&aacute;l tiene el logo m&aacute;s conocido, sino de qu&eacute; llega realmente a tu pantalla.</p>' +
-    '<table class="cx-tbl"><thead><tr><th></th><th>PLATAFORMA COMERCIAL T&Iacute;PICA</th><th class="cx-us">ARCORA</th></tr></thead><tbody>' +
-    '<tr><th>Imagen</th><td>Versi&oacute;n comprimida para internet. Un 4K comercial suele viajar a unos 15&ndash;25 Mbps.</td>' +
-    '<td class="cx-us">La versi&oacute;n original que elijas. Una copia de disco 4K puede pasar de 50 Mbps: hasta tres veces m&aacute;s informaci&oacute;n por segundo.</td></tr>' +
-    '<tr><th>Sonido</th><td>Audio reducido. El sonido envolvente de mejor calidad suele quedar en el plan m&aacute;s caro.</td>' +
-    '<td class="cx-us">Las pistas que trae la versi&oacute;n: 5.1, Dolby Digital, Dolby Atmos&hellip; ARCORA elige la que tu equipo puede reproducir.</td></tr>' +
-    '<tr><th>Cat&aacute;logo</th><td>Lo que esa empresa tiene autorizado este mes. Los t&iacute;tulos entran y salen, y repartidos entre varias suscripciones.</td>' +
-    '<td class="cx-us">Lo que la comunidad comparte en todo el mundo, en un solo lugar: estrenos, cl&aacute;sicos, series completas y rarezas dif&iacute;ciles de encontrar.</td></tr>' +
-    '<tr><th>Idiomas y subt&iacute;tulos</th><td>Los que la plataforma decidi&oacute; incluir en tu pa&iacute;s.</td>' +
-    '<td class="cx-us">Varias versiones de un mismo t&iacute;tulo (latino, castellano, original) y subt&iacute;tulos que puedes cambiar y sincronizar al momento.</td></tr>' +
-    '<tr><th>Anuncios</th><td>Cada vez m&aacute;s planes incluyen comerciales.</td><td class="cx-us">Ninguno.</td></tr>' +
-    '</tbody></table>' +
-    '<p class="cx-note">Las cifras de calidad son aproximadas y cambian seg&uacute;n el t&iacute;tulo y la versi&oacute;n.</p>' +
-    '</section>' +
-
-    // 05 formatos
-    '<section class="cx-sec"><p class="cx-n">06 &middot; LAS SIGLAS, EN PALABRAS SIMPLES</p>' +
-    '<h2>&iquest;Qu&eacute; significa todo eso de 4K, HDR y Dolby?</h2>' +
-    '<p>En cada t&iacute;tulo, ARCORA te muestra estas etiquetas solo cuando esa versi&oacute;n realmente las tiene.</p>' +
-    '<div class="cx-fmt">' +
-    '<div><b>4K ULTRA HD</b><span>Cuatro veces m&aacute;s puntos de imagen que Full HD. Se nota en pantallas grandes: piel, texturas, letras peque&ntilde;as.</span></div>' +
-    '<div><b>HDR</b><span>Blancos m&aacute;s brillantes y negros m&aacute;s profundos en la misma escena. El sol se ve como sol, la noche como noche.</span></div>' +
-    '<div><b>DOLBY VISION</b><span>Un HDR que se ajusta escena por escena. Necesita una TV compatible.</span></div>' +
-    '<div><b>5.1</b><span>Seis canales: el sonido viene de adelante, de los lados y de atr&aacute;s, con un subwoofer para los graves.</span></div>' +
-    '<div><b>DOLBY ATMOS</b><span>Sonido en tres dimensiones: los efectos tambi&eacute;n vienen de arriba. Brilla con barras de sonido y receptores compatibles.</span></div>' +
-    '<div><b>REMUX</b><span>La copia exacta del disco, sin volver a comprimir. Lo m&aacute;s cercano a ver el Blu-ray original.</span></div>' +
-    '</div>' +
-    '</section>' +
-
-    // 06 guia
-    '<section class="cx-sec"><p class="cx-n">07 &middot; GU&Iacute;A R&Aacute;PIDA</p>' +
-    '<h2>&iquest;Est&aacute;s aprovechando tu equipo?</h2>' +
-    '<p>Marca lo que tienes en casa y te decimos qu&eacute; buscar al elegir una pel&iacute;cula.</p>' +
-    '<div class="cx-quiz">' +
-    '<button type="button" class="cx-q" data-q="k4" aria-pressed="false">Mi televisi&oacute;n es 4K<em>NO</em></button>' +
-    '<button type="button" class="cx-q" data-q="hdr" aria-pressed="false">Mi televisi&oacute;n tiene HDR o Dolby Vision<em>NO</em></button>' +
-    '<button type="button" class="cx-q" data-q="snd" aria-pressed="false">Tengo barra de sonido o teatro en casa<em>NO</em></button>' +
-    '<button type="button" class="cx-q" data-q="atmos" aria-pressed="false">Mi audio es compatible con Dolby Atmos<em>NO</em></button>' +
-    '<button type="button" class="cx-q" data-q="net" aria-pressed="false">Mi internet es de 50 megas o m&aacute;s<em>NO</em></button>' +
-    '</div>' +
-    '<div class="cx-res" id="cxRes" aria-live="polite"></div>' +
-    '</section>' +
-
-    // 07 lo que debes saber
-    '<section class="cx-sec"><p class="cx-n">08 &middot; CON TRANSPARENCIA</p>' +
-    '<h2>Lo que debes saber.</h2>' +
-    '<ul class="cx-list">' +
-    '<li><strong>Depende de cu&aacute;ntos comparten.</strong> Un t&iacute;tulo popular arranca en segundos; uno raro o muy nuevo puede tardar m&aacute;s o no estar disponible todav&iacute;a.</li>' +
-    '<li><strong>La mejor calidad pide buen internet.</strong> Para 4K original se recomiendan 50 megas o m&aacute;s; si tu conexi&oacute;n es menor, elige la versi&oacute;n 1080p.</li>' +
-    '<li><strong>No todo t&iacute;tulo existe en todos los formatos.</strong> Por eso cada versi&oacute;n muestra sus etiquetas reales.</li>' +
-    '<li><strong>ARCORA no guarda pel&iacute;culas.</strong> Es el puente entre tu pantalla y lo que se comparte en la red: t&uacute; decides qu&eacute; ver.</li>' +
-    '</ul>' +
-    '</section>' +
-
-    '<section class="cx-end"><p class="cx-n">ARCORA CINEMA</p>' +
-    '<h2>Deja de conformarte con ver. Empieza a disfrutar.</h2>' +
-    '<p>Tu televisi&oacute;n y tu sistema de audio estaban esperando esto.</p>' +
-    (SOLO ? '<button type="button" class="cx-go" data-cx-share>COMPARTIR ESTA P&Aacute;GINA</button><p class="cx-note" id="cxShared"></p>'
-          : '<button type="button" class="cx-go" data-cx-close>IR AL CAT&Aacute;LOGO</button>') +
-    '</section>' +
-    '</div>';
+    "<div class=\"cx-top\"><div class=\"cx-in\"><img class=\"cx-logo\" src=\"" + BASE + "logo-header-light.svg\" width=\"729\" height=\"178\" alt=\"ARCORA Cinema\">" +
+    (SOLO ? "<nav class=\"cx-links\" aria-label=\"Secciones\"><a href=\"#temas\">Temas</a><a href=\"#como\">Cómo funciona</a><a href=\"#preguntas\">Preguntas</a><a class=\"cx-bt cx-rojo\" href=\"#instalar\">Descargar</a></nav>" : "<button type=\"button\" class=\"cx-bt cx-x\" data-cx-close>CERRAR ×</button>") +
+    "</div></div><div class=\"cx-in\">" +
+    "<header class=\"cx-hero\"><div><h1>Tu pantalla puede <em>mucho más.</em></h1><p class=\"cx-lead\">ARCORA lleva a tu casa la imagen y el sonido originales de cada película, en una app hecha con el gusto de un cineclub. En tu TV Samsung y en tu Android.</p>" +
+    (SOLO ? "<div class=\"cx-cta\"><a class=\"cx-bt cx-rojo\" href=\"#instalar\">Instalar en mi TV o celular</a><a class=\"cx-bt\" href=\"#como\">Ver cómo funciona</a></div>" : "") +
+    "</div><figure style=\"margin:0\"><div class=\"cx-tv\"><video id=\"cxVid\" muted loop playsinline preload=\"metadata\" width=\"1600\" height=\"900\" poster=\"" + BASE + "arcora-muestra2.jpg\" aria-label=\"Recorrido por la interfaz de ARCORA\"></video></div><figcaption class=\"cx-pie\">Un recorrido por ARCORA, con cine clásico.</figcaption></figure></header></div>" +
+    "<div class=\"cx-tira\"><ul class=\"cx-in\"><li><b>Hasta 4K y HDR</b>con sonido Dolby cuando la versión lo trae</li><li><b>Latino o subtitulada</b>un botón para cada una</li><li><b>Cuatro temas</b>para que se vea a tu manera</li><li><b>Cero anuncios</b>nada interrumpe la película</li></ul></div>" +
+    "<section class=\"cx-sec\"><div class=\"cx-in\"><h2>Todo lo que harías en cinco programas, <em>en un control remoto.</em></h2><div class=\"cx-duo\"><div class=\"cx-foto\"><img src=\"" + WEB + "cx-ficha.jpg\" width=\"1088\" height=\"384\" loading=\"lazy\" alt=\"Ficha de Los viajes de Gulliver con los botones Reproducir latino y Reproducir subtitulada\"></div><div><h3>Elige cómo quieres verla</h3><p><strong>Reproducir latino</strong> para una noche relajada. <strong>Reproducir subtitulada</strong> para escuchar las voces reales de los actores. ARCORA busca la mejor versión para cada botón y te avisa si hay una en 4K.</p></div></div><div class=\"cx-duo cx-inv\"><div class=\"cx-foto\"><img src=\"" + WEB + "cx-repro.jpg\" width=\"1280\" height=\"720\" loading=\"lazy\" alt=\"Reproductor de ARCORA con subtítulos amarillos y sus controles\"></div><div><h3>Subtítulos que sí coinciden</h3><p>Cámbialos, agrándalos o adelántalos sin salir de la película. Si los ajustas y los dejas así cinco minutos, ARCORA lo recuerda para la próxima vez que abras esa versión.</p></div></div><div class=\"cx-duo\"><div class=\"cx-foto\"><img src=\"" + WEB + "cx-muro.jpg\" width=\"1280\" height=\"633\" loading=\"lazy\" alt=\"Sección de temporada de ARCORA con carteles de cine clásico\"></div><div><h3>Sabes qué vas a escuchar</h3><p>Cada versión dice su calidad y sus idiomas antes de darle play, sin adivinar.</p><div class=\"cx-idi\" aria-label=\"Ejemplos de etiquetas\"><span class=\"q\">4K</span><span class=\"q\">HDR</span><span>✓ LAT/ENG</span><span>CAST</span></div><p>Y un catálogo que se recorre como un archivo de cine: por temporada, por género o por colección, con tu lista siempre a la mano.</p></div></div></div></section>" +
+    "<section class=\"cx-sec cx-osc\" id=\"temas\"><div class=\"cx-in\"><h2>Cuatro salas distintas. <em>La misma función.</em></h2><p>Escoge un tema, o deja que ARCORA cambie solo: claro de día y oscuro de noche.</p><div class=\"cx-tabs\" role=\"group\" aria-label=\"Temas\"><button type=\"button\" data-tema=\"claro\" aria-pressed=\"true\">Claro</button><button type=\"button\" data-tema=\"oscuro\" aria-pressed=\"false\">Oscuro</button><button type=\"button\" data-tema=\"consola\" aria-pressed=\"false\">Consola</button><button type=\"button\" data-tema=\"escena\" aria-pressed=\"false\">Escena</button></div><div class=\"cx-tema\"><img class=\"cx-g\" src=\"" + WEB + "cx-claro.jpg\" width=\"1440\" height=\"810\" loading=\"lazy\" alt=\"ARCORA con el tema Claro\"><img class=\"cx-c\" src=\"" + WEB + "cx-cel-claro.jpg\" width=\"420\" height=\"909\" loading=\"lazy\" alt=\"\"></div><p class=\"cx-tema-t\" id=\"cxTemaT\" aria-live=\"polite\" style=\"margin-top:3.4rem\"></p></div></section>" +
+    "<section class=\"cx-cartel\"><div class=\"cx-in\"><div><h2>No es para ver por ver. Es para disfrutar el cine.</h2><p>Para quien apaga la luz, sube el volumen y quiere ver la película como la imaginaron quienes la hicieron. Por eso recomendamos el idioma original, y por eso la calidad va siempre primero.</p></div><div class=\"cx-pz\"><img src=\"" + PIEZAS + "\" alt=\"\"></div></div></section>" +
+    "<section class=\"cx-sec\" id=\"como\"><div class=\"cx-in\"><h2>De la red a tu sala, <em>en cuatro pasos.</em></h2><ol class=\"cx-steps\"><li><h3>Eliges</h3><p>Portadas, sinopsis y tráilers, como en cualquier plataforma.</p></li><li><h3>ARCORA compara</h3><p>Revisa calidad, idioma y velocidad de cada versión y te propone la mejor.</p></li><li><h3>Empieza a llegar</h3><p>Pide primero el inicio y sigue trayendo el resto mientras tú ya la estás viendo.</p></li><li><h3>Tu TV se luce</h3><p>Recibe el archivo original, con todo su color y el sonido hacia tu barra o teatro en casa.</p></li></ol><div class=\"cx-demo\"><div><h3>Un rompecabezas compartido</h3><p>Eso es un torrent: la película se divide en miles de piezas y muchas personas las comparten a la vez. Cada pieza se revisa, así que la copia que se arma es idéntica a la publicada.</p></div><div aria-hidden=\"true\"><div class=\"cx-peers\"><span class=\"cx-peer\">Fuente 1</span><span class=\"cx-peer\">Fuente 2</span><span class=\"cx-peer\">Fuente 3</span><span class=\"cx-peer\">Fuente 4</span><span class=\"cx-peer\">Fuente 5</span><span class=\"cx-peer\">Fuente 6</span></div><div class=\"cx-grid\" id=\"cxGrid\"></div><div class=\"cx-cap\"><span><i style=\"background:#171614\"></i>Pieza recibida</span><span><i style=\"background:#F8401C\"></i>Ya se está viendo</span><span id=\"cxCap\">Armando…</span></div></div></div><h2 style=\"margin-top:5.4rem\">La diferencia <em>se ve y se oye.</em></h2><table class=\"cx-tbl\"><thead><tr><th></th><th>Plataforma comercial típica</th><th class=\"cx-us\">ARCORA</th></tr></thead><tbody><tr><th>Imagen</th><td>Comprimida para internet. Un 4K suele viajar a unos 15–25 Mbps.</td><td class=\"cx-us\">La versión que elijas. Una copia de disco 4K puede pasar de 50 Mbps.</td></tr><tr><th>Sonido</th><td>Reducido. El mejor suele quedar en el plan más caro.</td><td class=\"cx-us\">Las pistas que trae la versión: 5.1, Dolby Digital o Dolby Atmos.</td></tr><tr><th>Idiomas</th><td>Los que la plataforma incluyó en tu país.</td><td class=\"cx-us\">Latino, castellano u original, con subtítulos que ajustas al momento.</td></tr><tr><th>Diseño</th><td>El mismo para todos.</td><td class=\"cx-us\">Cuatro temas, de día y de noche.</td></tr><tr><th>Anuncios</th><td>Cada vez más planes los incluyen.</td><td class=\"cx-us\">Ninguno en ARCORA.</td></tr></tbody></table><p class=\"cx-note\">Las cifras son aproximadas y cambian según el título y la versión.</p></div></section>" +
+    "<section class=\"cx-sec cx-osc\"><div class=\"cx-in\"><h2>Las siglas, <em>en palabras simples.</em></h2><div class=\"cx-fmt\"><div><b>4K ULTRA HD</b><span>Cuatro veces más puntos de imagen que Full HD. Se nota en piel, texturas y letras pequeñas.</span></div><div><b>HDR</b><span>Blancos más brillantes y negros más profundos en la misma escena.</span></div><div><b>DOLBY VISION</b><span>Un HDR que se ajusta escena por escena. Necesita una TV compatible.</span></div><div><b>5.1</b><span>El sonido viene de adelante, de los lados y de atrás, con graves aparte.</span></div><div><b>DOLBY ATMOS</b><span>Sonido en tres dimensiones: los efectos también vienen de arriba.</span></div><div><b>REMUX</b><span>La copia exacta del disco, sin volver a comprimir.</span></div></div><div class=\"cx-guia\"><div><h3>¿Qué tienes en casa?</h3><button type=\"button\" class=\"cx-q\" data-q=\"k4\" aria-pressed=\"false\">Mi televisión es 4K<em>NO</em></button><button type=\"button\" class=\"cx-q\" data-q=\"hdr\" aria-pressed=\"false\">Tiene HDR o Dolby Vision<em>NO</em></button><button type=\"button\" class=\"cx-q\" data-q=\"snd\" aria-pressed=\"false\">Tengo barra de sonido o teatro en casa<em>NO</em></button><button type=\"button\" class=\"cx-q\" data-q=\"atmos\" aria-pressed=\"false\">Mi audio es compatible con Dolby Atmos<em>NO</em></button><button type=\"button\" class=\"cx-q\" data-q=\"net\" aria-pressed=\"false\">Mi internet es de 50 megas o más<em>NO</em></button></div><div class=\"cx-res\"><h3>Lo que te conviene</h3><div id=\"cxRes\" aria-live=\"polite\"></div></div></div></div></section>" +
+    "<section class=\"cx-exu\"><div class=\"cx-in\"><div><h2>¿Solo quieres poner algo? Exu TV.</h2></div><div><p style=\"margin-top:0\">Para tener algo de fondo mientras cocinas, ARCORA trae integrado <strong>Exu TV</strong>, con canales en vivo y perfiles para cada quien. Está en su propia pestaña, en TV Samsung y Android.</p><p>Es un proyecto independiente y de código abierto (licencia MIT) de la comunidad TizenXuper TV, y se actualiza por su cuenta. Su calidad depende de cada canal.</p></div></div></section>" +
+    (SOLO ? "<section class=\"cx-sec\" id=\"instalar\"><div class=\"cx-in\"><h2>Instálala <em>desde tu celular.</em></h2><div class=\"cx-inst\"><div><h3>En tu TV Samsung</h3><ol><li>Descarga <strong>ARCORA Instalador</strong> (ícono blanco) en un celular Android conectado al mismo Wi-Fi que la TV.</li><li>Sigue los pasos en pantalla. Necesitas una cuenta Samsung, que es gratis.</li><li>Abre ARCORA en la TV y anota el código que aparece.</li></ol><a class=\"cx-bt\" href=\"https://github.com/chcmgrn/arcora-updates/releases/latest/download/ARCORA-Instalador.apk\" rel=\"noopener\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v1H7v-1h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4z\"/></svg><span>Instala la app nativa en tu Samsung<small>desde tu Android</small></span></a></div><div><h3>En tu Android</h3><ol><li>Descarga <strong>ARCORA</strong> en tu teléfono, tableta o Android TV.</li><li>Abre el archivo y permite la instalación cuando Android lo pida.</li><li>Abre la app y anota el código que aparece.</li></ol><a class=\"cx-bt cx-rojo\" href=\"https://github.com/chcmgrn/arcora-updates/releases/latest/download/ARCORA.apk\" rel=\"noopener\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M17.6 9.48l1.84-3.18a.4.4 0 0 0-.7-.4l-1.87 3.23a11.4 11.4 0 0 0-9.74 0L5.26 5.9a.4.4 0 1 0-.7.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z\"/></svg><span>Ve ARCORA en tu Android<small>teléfono, tableta y Android TV</small></span></a></div></div><p style=\"margin-top:2.2rem\"><strong>El último paso es el código.</strong> ARCORA funciona por invitación: manda tu código a quien te compartió esta página y tu aparato queda activado.</p></div></section>" : "") +
+    "<section class=\"cx-sec\" id=\"preguntas\"" +
+    (SOLO ? " style=\"padding-top:0\"" : "") +
+    "><div class=\"cx-in\"><h2>Antes de <em>darle play.</em></h2><div class=\"cx-faq\"><button type=\"button\" aria-expanded=\"false\">¿Por qué a veces tarda en empezar?</button><div hidden><p>ARCORA busca fuentes y pide las primeras piezas antes de arrancar. Un título popular empieza en segundos; uno raro puede tardar más o no estar disponible. Es el precio de recibir el archivo original y no una copia recortada.</p></div><button type=\"button\" aria-expanded=\"false\">¿Puedo adelantar o regresar?</button><div hidden><p>Sí, pero no es instantáneo. Si la parte a la que saltas todavía no llega, ARCORA la pide primero y continúa en unos segundos.</p></div><button type=\"button\" aria-expanded=\"false\">¿Qué hago si los subtítulos no coinciden?</button><div hidden><p>Cada versión de una película tiene sus propios tiempos. Elige otro subtítulo de la lista, o adelántalo y atrásalo con un botón sin salir de la película.</p></div><button type=\"button\" aria-expanded=\"false\">¿Qué internet necesito?</button><div hidden><p>Para 4K original recomendamos 50 megas o más. Con menos, elige la versión 1080p.</p></div><button type=\"button\" aria-expanded=\"false\">¿Todo está en 4K y en latino?</button><div hidden><p>No. Depende de las versiones que existan de cada título. Por eso cada una muestra sus etiquetas antes de reproducirla.</p></div><button type=\"button\" aria-expanded=\"false\">¿ARCORA guarda las películas?</button><div hidden><p>No. ARCORA es un reproductor: conecta tu pantalla con lo que se comparte en la red. Tú decides qué ver, y te toca usarlo con contenido que tengas derecho a ver en tu país.</p></div></div></div></section>" +
+    "<section class=\"cx-fin\"><div class=\"cx-in\"><h2>Deja de conformarte con ver. <em>Empieza a disfrutar.</em></h2><div class=\"cx-cta\">" +
+    (SOLO ? "<a class=\"cx-bt cx-rojo\" href=\"#instalar\">Instalar ARCORA</a><button type=\"button\" class=\"cx-bt\" data-cx-share style=\"background:#ECE7DB;color:#171614!important\">Compartir esta página</button>" : "<button type=\"button\" class=\"cx-bt cx-rojo\" data-cx-close>IR AL CATÁLOGO</button>") +
+    "</div><p class=\"cx-note\" id=\"cxShared\"></p><img class=\"cx-logo\" src=\"" + BASE + "logo-header-dark.svg\" width=\"729\" height=\"178\" alt=\"ARCORA Cinema\"></div></section>";
 
   var ov = null, timer = null, lastFocus = null;
 
@@ -370,6 +241,30 @@
       });
     });
     if (SOLO) ov.classList.add('cx-solo');
+    // temas: cambia la captura grande, la del celular y la descripcion
+    var TEMAS = {
+      claro: 'Claro: papel con grano, rojo de cartel y la calma de una galer\u00eda.',
+      oscuro: 'Oscuro: el mismo dise\u00f1o, con la luz baja para la noche.',
+      consola: 'Consola: circuito azul y neones coral, como un equipo de sonido encendido.',
+      escena: 'Escena: arcos, sol terracota y sombras largas, como un set de cine.'
+    };
+    var tabs = ov.querySelectorAll('[data-tema]'), tt = ov.querySelector('#cxTemaT');
+    tt.textContent = TEMAS.claro;
+    tabs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-tema'), g = ov.querySelector('.cx-g');
+        tabs.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        g.src = WEB + 'cx-' + k + '.jpg'; g.alt = 'ARCORA con el tema ' + b.textContent;
+        ov.querySelector('.cx-c').src = WEB + 'cx-cel-' + k + '.jpg';
+        tt.textContent = TEMAS[k];
+      });
+    });
+    ov.querySelectorAll('.cx-faq > button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var on = b.getAttribute('aria-expanded') !== 'true';
+        b.setAttribute('aria-expanded', String(on)); b.nextElementSibling.hidden = !on;
+      });
+    });
     var vid = ov.querySelector('#cxVid');
     if (vid) {
       // el archivo va dentro de la app; las TV con una version vieja lo toman de internet
@@ -380,7 +275,7 @@
     if (sh) sh.addEventListener('click', function () {
       var url = location.href.split('#')[0];
       var done = function (t) { var n = ov.querySelector('#cxShared'); if (n) n.textContent = t; };
-      if (navigator.share) navigator.share({ title: 'ARCORA \u00b7 C\u00f3mo funciona', url: url }).catch(function () {});
+      if (navigator.share) navigator.share({ title: 'ARCORA Cinema', url: url }).catch(function () {});
       else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { done('Enlace copiado: ' + url); }, function () { done(url); });
       else done(url);
     });
@@ -409,7 +304,7 @@
     for (var i = 0; i < pcs.length; i++) { pcs[i].className = 'cx-pc'; got[i] = false; }
     if (timer) clearInterval(timer);
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) { for (var j = 0; j < pcs.length; j++) pcs[j].className = 'cx-pc got'; cap.textContent = 'PELÍCULA COMPLETA'; return; }
+    if (reduce) { for (var j = 0; j < pcs.length; j++) pcs[j].className = 'cx-pc got'; cap.textContent = 'Película completa'; return; }
     timer = setInterval(function () {
       if (ov.hidden) { clearInterval(timer); timer = null; return; }
       tick++;
@@ -424,9 +319,9 @@
       // la reproduccion avanza cuando la siguiente pieza ya llego
       if (tick > 4 && play < pcs.length && got[play]) { pcs[play].classList.add('play'); play++; }
       var have = got.filter(Boolean).length;
-      cap.textContent = play ? 'REPRODUCIENDO · ' + Math.round(100 * have / pcs.length) + '% RECIBIDO' : 'BUSCANDO FUENTES…';
+      cap.textContent = play ? 'Reproduciendo · ' + Math.round(100 * have / pcs.length) + '% recibido' : 'Buscando fuentes…';
       if (play >= pcs.length) {
-        cap.textContent = 'PELÍCULA COMPLETA · IDÉNTICA A LA ORIGINAL';
+        cap.textContent = 'Película completa, idéntica a la publicada';
         clearInterval(timer);
         timer = setTimeout(animate, 3500);
       }
