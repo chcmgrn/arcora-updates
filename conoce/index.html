@@ -173,9 +173,9 @@
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.7-.4l-1.87 3.23a11.4 11.4 0 0 0-9.74 0L5.26 5.9a.4.4 0 1 0-.7.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>' + '<span>VE ARCORA EN TU ANDROID<small>tel&eacute;fono, tableta y Android TV</small></span></a>' +
       '<p>La app directo en tu celular, tableta o Android TV. Al abrir el archivo, Android te pedir&aacute; permitir la instalaci&oacute;n.</p></div>' : '') +
     // muestra de la interfaz: capturas reales de ARCORA (PC, ficha con fuentes, plataformas, celular)
-    '<figure class="cx-demo-vid"><div class="cx-screen"><video id="cxVid" muted loop playsinline preload="metadata" poster="' + BASE + 'arcora-muestra.jpg" ' +
+    '<figure class="cx-demo-vid"><div class="cx-screen"><video id="cxVid" muted loop playsinline preload="metadata" poster="' + BASE + 'arcora-muestra2.jpg" ' +
     'aria-label="Recorrido por la interfaz de ARCORA"></video></div>' +
-    '<figcaption>AS&Iacute; SE VE ARCORA &middot; CAPTURAS REALES DEL SERVICIO</figcaption></figure>' +
+    '<figcaption>AS&Iacute; SE VE ARCORA &middot; SUS CUATRO TEMAS, CON CINE CL&Aacute;SICO</figcaption></figure>' +
     '</header>' +
 
     // 01 streaming
@@ -373,8 +373,8 @@
     var vid = ov.querySelector('#cxVid');
     if (vid) {
       // el archivo va dentro de la app; las TV con una version vieja lo toman de internet
-      vid.addEventListener('error', function () { if (!vid.dataset.web) { vid.dataset.web = '1'; vid.src = WEB + 'arcora-muestra.mp4'; vid.play().catch(function () {}); } }, true);
-      vid.src = BASE + 'arcora-muestra.mp4';
+      vid.addEventListener('error', function () { if (!vid.dataset.web) { vid.dataset.web = '1'; vid.src = WEB + 'arcora-muestra2.mp4'; vid.play().catch(function () {}); } }, true);
+      vid.src = BASE + 'arcora-muestra2.mp4';
     }
     var sh = ov.querySelector('[data-cx-share]');
     if (sh) sh.addEventListener('click', function () {
