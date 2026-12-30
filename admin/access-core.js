@@ -93,8 +93,11 @@ export function removeTorrent(st, id, h) {
   if (left.length) st.torrents[id] = left; else delete st.torrents[id];
   return '';
 }
+// MIS VIDEOS desactivada (2026-12-29): no se agregan enlaces ni salen en la lista publica; los guardados siguen en access.json.
+export const VIDEOS_ACTIVA = false;
 // MIS VIDEOS: videos propios por enlace (ver public/propias-core.js). o = { h, u, title, n, gb, img }
 export function addLink(st, o, now = Date.now()) {
+  if (!VIDEOS_ACTIVA) return 'Mis videos esta desactivada.';
   const h = String((o && o.h) || '').toLowerCase(), u = String((o && o.u) || ''), title = String((o && o.title) || '').trim().slice(0, 120);
   if (!/^[0-9a-f]{40}$/.test(h) || !title) return 'Faltan el titulo o el enlace.';
   if (u.length > 1600 || !/^(gdrive:[\w-]{10,}(:[\w-]+)?|https?:\/\/[^\s@/]+\/\S+)$/i.test(u)) return 'Ese enlace no es valido.';
@@ -120,6 +123,6 @@ export function buildPolicy(st, devKey, now = Date.now()) {
     p.torrents = {};
     for (const [id, l] of Object.entries(st.torrents)) p.torrents[id] = l.map(({ title, ...x }) => x); // eslint-disable-line no-unused-vars
   }
-  if ((st.links || []).length) p.links = st.links.map(({ n, ...x }) => x); // con su nombre: es lo que ensena MIS VIDEOS // eslint-disable-line no-unused-vars
+  if (VIDEOS_ACTIVA && (st.links || []).length) p.links = st.links.map(({ n, ...x }) => x); // con su nombre: es lo que ensena MIS VIDEOS // eslint-disable-line no-unused-vars
   return p;
 }

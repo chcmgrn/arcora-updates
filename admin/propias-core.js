@@ -51,6 +51,9 @@ export function sha1(u8) {
   }
   return [a, b, c, d, e].map((v) => ('0000000' + (v >>> 0).toString(16)).slice(-8)).join('');
 }
+// MIS VIDEOS desactivada a peticion del usuario (2026-12-29). Para volver a usarla: true aqui, en access-core.js (raiz, admin-repo) y en mis-videos.js,
+// y quitar los hidden/style de sus botones en admin.html y admin-online/web/index.html.
+export const VIDEOS_ACTIVA = false;
 // ---- MIS VIDEOS (2026-12-26): videos propios por enlace directo o de Google Drive. access.json > links: [{ h, u, title, n, gb?, img?, t }]
 // u = "gdrive:<id>[:<resourcekey>]" o la direccion tal cual; h = hash inventado, para que todo lo demas lo trate como un torrent
 export function linkUrl(u) {
@@ -83,12 +86,12 @@ export function parseLink(text) {
 }
 // para la pestana MIS VIDEOS, el mas nuevo primero. La miniatura: la guardada o la que hace Google Drive
 export function misVideos(links) {
-  return (Array.isArray(links) ? links : []).slice().sort((a, b) => (b.t || 0) - (a.t || 0)).map((x) => {
+  return (VIDEOS_ACTIVA && Array.isArray(links) ? links : []).slice().sort((a, b) => (b.t || 0) - (a.t || 0)).map((x) => {
     const d = /^gdrive:([\w-]+)/.exec(x.u);
     return { id: 'mv' + x.h.slice(0, 10), name: x.title, hash: x.h, img: x.img || (d ? 'https://drive.google.com/thumbnail?id=' + d[1] + '&sz=w640' : '') };
   });
 }
-export const linkOf = (links, hash) => (Array.isArray(links) ? links : []).find((x) => x.h === String(hash || '').toLowerCase()) || null;
+export const linkOf = (links, hash) => (VIDEOS_ACTIVA && Array.isArray(links) ? links : []).find((x) => x.h === String(hash || '').toLowerCase()) || null;
 export function parseTorrent(u8) {
   let p = 0, infoAt = null;
   const dec = new TextDecoder();
