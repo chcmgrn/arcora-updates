@@ -4,13 +4,25 @@ import { parseMagnet, parseTorrent, AUDIO } from './propias-core.js';
 const CINEMETA = 'https://v3-cinemeta.strem.io';
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
 
+// Lo que la gente escribe o pega: "Serie S01E05", "serie 1x05", "serie temporada 1 capitulo 5", el nombre del archivo, o un enlace de IMDb.
+export function readTitle(text) {
+  const tt = /\btt\d{6,}\b/.exec(text); if (tt) return { tt: tt[0], name: tt[0] };
+  let t = text.replace(/\[[^\]]*\]/g, ' ').replace(/[._]+/g, ' ').replace(/\s+/g, ' ').trim(), s, e;
+  const m = /\bs(\d{1,2}) ?-? ?e(\d{1,3})\b/i.exec(t) || /\b(\d{1,2})x(\d{1,3})\b/i.exec(t) ||
+    /\b(?:temporada|temp|season|t) ?(\d{1,2})[ ,-]*(?:cap[ií]tulo|cap|episodio|episode|ep|e) ?(\d{1,3})\b/i.exec(t);
+  if (m && m.index > 0) { s = +m[1]; e = +m[2]; t = t.slice(0, m.index); }
+  const cut = t.search(/\b(2160p|1080p|720p|480p|4k|web-?dl|web-?rip|blu-?ray|hdtv|x26[45]|h ?26[45]|hevc|latino|dual)\b/i);
+  if (cut > 0) t = t.slice(0, cut);
+  return { name: t.replace(/\((19|20)\d\d\)?/g, ' ').replace(/[\s(,-]+$/, '').trim() || text, s, e };
+}
+
 export function mount(box, { save, remove, cls = '' }) {
   let item = null, src = null, seq = 0;
   const input = (ph, type) => { const i = el('input'); i.type = type || 'text'; i.placeholder = ph; i.setAttribute('aria-label', ph); i.autocomplete = 'off'; return i; };
   const button = (text, fn) => { const b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', fn); return b; };
   const step = (t, ...kids) => { const d = el('div', 'pro-step'); d.append(el('b', 'pro-n', t), ...kids); return d; };
 
-  const q = input('Película o serie, ej. Harry Potter'), find = button('Buscar', search), results = el('div', 'pro-res');
+  const q = input('Película o serie, ej. Breaking Bad S05E14'), find = button('Buscar', search), results = el('div', 'pro-res');
   const season = input('Temporada', 'number'), episode = input('Episodio', 'number'), eps = el('div', 'pro-row');
   season.min = 0; episode.min = 1; eps.append(season, episode); eps.hidden = true;
   const magnet = input('Pega aquí el enlace magnet:'), file = input('Archivo .torrent', 'file'), srcInfo = el('div', 'pro-info');
@@ -28,11 +40,14 @@ export function mount(box, { save, remove, cls = '' }) {
     const text = q.value.trim(), mine = ++seq;
     if (!text) return;
     results.textContent = 'Buscando…'; item = null; eps.hidden = true;
-    const ask = (type) => fetch(CINEMETA + '/catalog/' + type + '/top/search=' + encodeURIComponent(text) + '.json').then((r) => r.json()).then((d) => (d.metas || []).slice(0, 6).map((m) => ({ id: m.imdb_id || m.id, type, name: m.name, year: m.releaseInfo || '' })));
-    const got = await Promise.allSettled([ask('movie'), ask('series')]);
+    const want = readTitle(text);
+    const ask = (type) => fetch(CINEMETA + (want.tt ? '/meta/' + type + '/' + want.tt + '.json' : '/catalog/' + type + '/top/search=' + encodeURIComponent(want.name) + '.json')).then((r) => r.json()).then((d) => (want.tt ? [d.meta].filter((m) => m && m.name && (m.imdb_id || m.id) === want.tt) : d.metas || []).slice(0, 6).map((m) => ({ id: m.imdb_id || m.id, type, name: m.name, year: m.releaseInfo || '' })));
+    const got = await Promise.allSettled(want.e ? [ask('series'), ask('movie')] : [ask('movie'), ask('series')]);   // con capitulo, primero las series
     if (mine !== seq) return;
-    const all = got.flatMap((r) => (r.status === 'fulfilled' ? r.value : [])).filter((m) => /^tt\d+$/.test(m.id));
-    if (!all.length) { results.textContent = got.every((r) => r.status === 'rejected') ? 'No se pudo buscar. Revisa tu internet.' : 'No encontré ese título.'; return; }
+    let all = got.flatMap((r) => (r.status === 'fulfilled' ? r.value : [])).filter((m) => /^tt\d+$/.test(m.id));
+    if (want.tt && all.some((m) => m.type === 'series')) all = all.filter((m) => m.type === 'series');   // con el enlace de una serie tambien llega una pelicula falsa
+    if (!all.length) { results.textContent = got.every((r) => r.status === 'rejected') ? 'No se pudo buscar. Revisa tu internet.' : 'No lo encontré. Si es un capítulo, escribe solo el nombre de la serie (no el del capítulo); prueba también en inglés o pega el enlace de IMDb de la serie.'; return; }
+    if (want.e) { season.value = want.s; episode.value = want.e; }
     results.replaceChildren(...all.map((m) => { const b = button(m.name + (m.year ? ' (' + m.year + ')' : '') + (m.type === 'series' ? ' · SERIE' : ''), () => {
       item = m; for (const x of results.children) x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); eps.hidden = m.type !== 'series' || packed(); }); return b; }));
   }
@@ -44,6 +59,7 @@ export function mount(box, { save, remove, cls = '' }) {
     if (/latino|\blat\b/i.test(src.n)) audio.value = /dual|multi/i.test(src.n) ? 'dual' : 'lat';
     if (n === 1) { const [s, e] = Object.keys(src.eps)[0].split(':'); season.value = s; episode.value = e; }
     eps.hidden = !item || item.type !== 'series' || packed();
+    if (!item && !q.value.trim() && src.n) { q.value = src.n; search(); }   // sin titulo: se busca con el nombre del torrent
   }
   magnet.addEventListener('input', () => { if (!magnet.value.trim()) { src = null; srcInfo.textContent = ''; return; } file.value = ''; show(() => parseMagnet(magnet.value)); });
   file.addEventListener('change', async () => {

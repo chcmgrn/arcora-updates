@@ -1,7 +1,7 @@
 // Administracion de usuarios desde cualquier navegador: lee y guarda access.json en el repositorio privado de GitHub.
 // La pagina es publica y no trae datos: sin la clave de acceso no muestra ni cambia nada.
 import { readState, listDevices, setDevice, removeDevice, addTorrent, removeTorrent, addLink, removeLink, normCode, ALPH, CODE_ERROR } from './access-core.js';
-import { mount } from './propias-ui.js';
+import { mount } from './propias-ui.js?v=2';
 import { mount as mountVideos } from './videos-ui.js';
 
 const API = 'https://api.github.com/repos/chcmgrn/arcora-admin/contents/access.json';
